@@ -10,7 +10,7 @@
 
 | Decision | Count | Findings |
 |---|---|---|
-| Accepted | 15 | R-01 (process part), R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09, R-10, R-12, R-13, R-14, R-15, R-17, plus R-18 (partly) |
+| Accepted | 16 | R-01 (process part), R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09, R-10, R-12, R-13, R-14, R-15, R-17, plus R-18 (partly) |
 | Corrected (the idea was right but the suggested fix was wrong, so it was changed before applying) | 1 | R-11 |
 | Rejected | 1 | R-16 |
 
@@ -39,7 +39,7 @@ The refactoring for R-14, R-15 and R-18 (one `render_item`, dead code removed, e
   * A one-year HSTS max-age on a new free subdomain, whose certificate is issued manually and can lapse, risks locking visitors out if HTTPS breaks.
 * **Correction applied:** `Header always set Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"`. This is an Apache 2.4 expression that covers both direct TLS and the proxy case. The max-age starts at one day and will be raised after the certificate has proved stable.
 * **Second part corrected:** the reviewer warned that a client can spoof `X-Forwarded-Proto` to skip the redirect. That is true, but a client can only skip its *own* redirect, so there is no security impact and no change was made.
-* **Evidence:** `src/static/.htaccess` (comments R-11). The headers will be checked on the deployed site in test T-16.
+* **Evidence:** `src/static/.htaccess` (comments R-11). The headers will be checked on the deployed site in test D04.
 
 ## Rejected suggestion
 
