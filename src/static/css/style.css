@@ -232,6 +232,18 @@ button {
 }
 
 @media (max-width: 47.99rem) {
+  /* Row 1: brand + theme + menu buttons; row 2: languages; row 3: nav (defect D-04). */
+  .header-tools { display: contents; }
+  .header-inner { gap: 0.5rem; }
+  .brand { order: 1; margin-right: auto; font-size: 0.92rem; gap: 0.45rem; flex: 1 1 0; min-width: 0; line-height: 1.2; }
+  .lang-switcher ul { gap: 0.1rem; }
+  .brand__logo { width: 34px; height: 34px; }
+  .theme-toggle { order: 2; }
+  .menu-toggle { order: 3; }
+  .lang-switcher { order: 4; flex-basis: 100%; }
+  .site-nav { order: 5; }
+  .lang-switcher a, .lang-current { padding: 0.3rem 0.45rem; font-size: 0.85rem; }
+  .theme-toggle__text { display: none; } /* icon-only on phones; accessible name stays */
   .js .menu-toggle { display: inline-flex; }
   .js .site-nav { display: none; }
   .js .site-nav.is-open { display: block; }
@@ -239,13 +251,16 @@ button {
 }
 
 @media (min-width: 48rem) {
-  .site-nav { flex-basis: auto; order: 2; }
-  .header-tools { order: 3; margin-left: 0; }
-  .brand { margin-right: auto; }
+  /* Row 1: brand left, languages + theme right; row 2: full-width navigation. */
+  .brand { order: 1; margin-right: auto; }
+  .header-tools { order: 2; margin-left: auto; }
+  .site-nav { order: 3; flex-basis: 100%; border-top: 1px solid var(--border); padding-top: 0.25rem; }
 }
 
 /* ---------- Main content ---------- */
-main { display: block; padding-top: 2rem; padding-bottom: 3rem; }
+/* main also has .container, whose shorthand padding would reset the top/bottom
+   padding, so the selector must be at least as specific (defect D-03). */
+main.container { display: block; padding-top: 2.5rem; padding-bottom: 3rem; }
 main:focus { outline: none; }
 
 h1, h2, h3 { line-height: 1.25; }
@@ -254,6 +269,10 @@ h2 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); margin: 0 0 1rem; }
 h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 
 .page-intro { margin-bottom: 2rem; max-width: 46rem; }
+.page-intro h1::after {
+  content: ""; display: block; width: 3.5rem; height: 4px; margin-top: 0.6rem;
+  border-radius: 2px; background: var(--accent);
+}
 .lead { font-size: 1.15rem; color: var(--muted); margin: 0; }
 
 .section { margin-top: 2.5rem; }
@@ -321,7 +340,7 @@ h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .timeline__item::before {
   content: "";
   position: absolute;
-  left: -1.95rem;
+  left: calc(-1.7rem - 1.5px); /* centre the dot on the 3px line */
   top: 0.35rem;
   width: 0.9rem; height: 0.9rem;
   border-radius: 50%;
@@ -423,12 +442,13 @@ h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 64rem) {
   .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards--projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  main { padding-top: 3rem; }
+  main.container { padding-top: 3.5rem; }
 }
 
 /* ---------- Motion (only when the user has not asked to reduce it) ---------- */

@@ -34,7 +34,7 @@
       "subject_label": "Subject",
       "message_label": "Message",
       "submit": "Send message",
-      "hint": "Pressing Send opens your own e-mail app with the message prepared. Nothing is stored on this website.",
+      "hint": "Pressing “Send message” opens your own e-mail app with the message prepared. Nothing is stored on this website.",
       "required": "This field is required.",
       "name_short": "Please enter at least 2 characters.",
       "email_invalid": "Please enter a valid e-mail address, for example name@example.com.",
