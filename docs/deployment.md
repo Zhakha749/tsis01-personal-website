@@ -2,8 +2,7 @@
 
 No purchases are needed. Use a free InfinityFree subdomain only.
 
-1. **Build the release.** Run `python3 build.py && python3 tests/check_site.py`. There must be 0 failures and no `TODO(owner)` left in `content/`.
-   For absolute canonical URLs, run `SITE_URL=https://<subdomain> python3 build.py` instead.
+1. **Build the release.** Run `SITE_URL=https://<subdomain> python3 build.py --release && python3 tests/check_site.py`. There must be 0 failures; the release build itself refuses to run while any `TODO(owner)` is left in `content/`.
 2. **Create the account.** Go to https://dash.infinityfree.com → *Hosting Accounts* → *Create Account*. Choose a free subdomain, for example `zhakhongir.free.nf` or `<name>.freedev.app`.
 3. **Upload the files.** Go to *Manage* → *File Manager* → open `htdocs/`. Delete the default `index2.html`. Then upload the **contents** of `dist/`: `index.html`, `404.html`, `.htaccess`, and the folders `assets/`, `kk/`, `ru/`, `en/` and `uz/`. *Upload & Unzip* also works with `release/site-dist.zip`. FTP (FileZilla) works too: host, user and password are under *FTP Details*.
    ⚠ `.htaccess` starts with a dot, so in FileZilla enable *Server → Force showing hidden files*.
