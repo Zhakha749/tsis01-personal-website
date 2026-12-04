@@ -629,6 +629,20 @@ def t_htaccess():
     return [f".htaccess: missing {k}" for k, pat in need.items() if not re.search(pat, t)]
 
 
+
+@test("T22 dark palette: prefers-color-scheme block equals [data-theme=dark] block (review R-16 mitigation)")
+def t_palette_parity():
+    import re as _re
+    css = (DIST / "assets" / "css" / "style.css").read_text(encoding="utf-8")
+    def props(block):
+        return dict(_re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", block))
+    m1 = _re.search(r":root:not\(\[data-theme=\"light\"\]\)\s*\{([^}]*)\}", css)
+    m2 = _re.search(r":root\[data-theme=\"dark\"\]\s*\{([^}]*)\}", css)
+    if not m1 or not m2:
+        return ["could not find both dark-theme blocks in style.css"]
+    a, b = props(m1.group(1)), props(m2.group(1))
+    return [f"{k}: {a.get(k)!r} vs {b.get(k)!r}" for k in sorted(set(a) | set(b)) if a.get(k, "").strip() != b.get(k, "").strip()]
+
 def main():
     if not DIST.is_dir():
         print(f"FAIL  dist/ not found at {DIST} (run python3 build.py first)")

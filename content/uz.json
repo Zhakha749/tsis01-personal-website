@@ -4,16 +4,17 @@
     "name": "O‘zbekcha",
     "dir": "ltr"
   },
+  "site": {
+    "contact_email": "z_shakarbekov@kbtu.kz"
+  },
   "ui": {
     "site_name": "Jahongir Shakarbekov",
     "skip_link": "Asosiy mazmunga o‘tish",
     "nav_label": "Asosiy navigatsiya",
-    "menu_open": "Menyuni ochish",
-    "menu_close": "Menyuni yopish",
+    "menu": "Menyu",
     "language_label": "Til",
-    "theme_toggle": "Yorug‘ va qorong‘i mavzuni almashtirish",
-    "theme_light": "Yorug‘",
-    "theme_dark": "Qorong‘i",
+    "theme_light": "Yorug‘ mavzu",
+    "theme_dark": "Qorong‘i mavzu",
     "nav": {
       "index": "Bosh sahifa",
       "education": "Ta’lim",
@@ -23,11 +24,11 @@
       "plans": "Rejalar",
       "contact": "Aloqa"
     },
-    "external_link_note": "yangi oynada ochiladi",
+    "external_link_note": "yangi varaqda ochiladi",
     "back_to_top": "Yuqoriga qaytish",
     "footer_note": "Sun’iy intellekt yordamida yaratilgan va muallif tomonidan tekshirilgan. Cookie va kuzatuv yo‘q.",
-    "footer_privacy": "Maxfiylik bayonoti",
-    "last_updated": "So‘nggi yangilanish: 2026-yil dekabr",
+    "footer_privacy": "Maxfiylik siyosati",
+    "last_updated": "So‘nggi yangilanish: 2026-yil dekabri",
     "form": {
       "name_label": "Ismingiz",
       "email_label": "Elektron pochtangiz",
@@ -42,6 +43,7 @@
       "too_long": "Matn juda uzun.",
       "error_summary": "Belgilangan maydonlarni tuzating.",
       "success": "Pochta ilovangiz hozir ochilishi kerak. Agar ochilmasa, shu sahifadagi manzilga to‘g‘ridan-to‘g‘ri yozing.",
+      "no_address": "Xatni avtomatik tayyorlab bo‘lmadi. Iltimos, yuqorida ko‘rsatilgan elektron pochta manziliga to‘g‘ridan-to‘g‘ri yozing.",
       "mail_subject_prefix": "Saytdan xabar"
     },
     "not_found": {
@@ -61,20 +63,60 @@
           "type": "facts",
           "heading": "Qisqacha",
           "items": [
-            { "title": "Universitet", "text": "Qozog‘iston-Britaniya texnika universiteti (KBTU), Olmata" },
-            { "title": "Yo‘nalish", "text": "Axborot tizimlari, 3-kurs" },
-            { "title": "Asosiy yo‘nalishlar", "text": "Tizimli tahlil, veb-dasturlash, ta’lim texnologiyalari" },
-            { "title": "Maktab", "text": "Axborot texnologiyalari va muhandislik maktabi" }
+            {
+              "title": "Universitet",
+              "text": "Qozog‘iston-Britaniya texnika universiteti (KBTU), Olmata"
+            },
+            {
+              "title": "Yo‘nalish",
+              "text": "Axborot tizimlari, 3-kurs"
+            },
+            {
+              "title": "Asosiy qiziqish sohalari",
+              "text": "Tizimli tahlil, veb-dasturlash, ta’lim texnologiyalari"
+            },
+            {
+              "title": "Maktab",
+              "text": "Axborot texnologiyalari va muhandislik maktabi"
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Sayt bo‘limlari",
           "items": [
-            { "title": "Ta’lim", "text": "Universitetim, yo‘nalishim va maktabim.", "link": { "page": "education", "label": "Ta’limim haqida o‘qish" } },
-            { "title": "O‘qish", "text": "O‘qigan fanlarim va ulardan nimalarni o‘rganganim.", "link": { "page": "learning", "label": "O‘quv portfoliosini ko‘rish" } },
-            { "title": "Loyihalar", "text": "Mening aniq rolim ko‘rsatilgan jamoaviy va shaxsiy loyihalar.", "link": { "page": "projects", "label": "Loyihalarni ko‘rish" } },
-            { "title": "Aloqa", "text": "Telefon raqamisiz menga yozing.", "link": { "page": "contact", "label": "Bog‘lanish" } }
+            {
+              "title": "Ta’lim",
+              "text": "Universitetim, yo‘nalishim va maktabim.",
+              "link": {
+                "page": "education",
+                "label": "Ta’limim haqida batafsil"
+              }
+            },
+            {
+              "title": "O‘qish",
+              "text": "O‘qigan fanlarim va ulardan nimalarni o‘rganganim.",
+              "link": {
+                "page": "learning",
+                "label": "O‘quv portfoliosini ko‘rish"
+              }
+            },
+            {
+              "title": "Loyihalar",
+              "text": "Mening aniq rolim ko‘rsatilgan jamoaviy va shaxsiy loyihalar.",
+              "link": {
+                "page": "projects",
+                "label": "Loyihalarni ko‘rish"
+              }
+            },
+            {
+              "title": "Aloqa",
+              "text": "Menga yozing — telefon raqami shart emas.",
+              "link": {
+                "page": "contact",
+                "label": "Bog‘lanish"
+              }
+            }
           ]
         }
       ]
@@ -92,8 +134,12 @@
             {
               "title": "Qozog‘iston-Britaniya texnika universiteti (KBTU)",
               "meta": "2024 – hozirgacha · Olmata, Qozog‘iston",
-              "text": "Axborot texnologiyalari va muhandislik maktabidagi «Axborot tizimlari» bakalavriat dasturi. Hozir uchinchi kursda o‘qiyman (bitirish yili: 2028).",
-              "tags": ["Axborot tizimlari", "Bakalavriat", "3-kurs"]
+              "text": "Axborot texnologiyalari va muhandislik maktabidagi «Axborot tizimlari» bakalavriat dasturi. Hozir uchinchi kursda o‘qiyman (taxminiy bitirish yili: 2028).",
+              "tags": [
+                "Axborot tizimlari",
+                "Bakalavriat",
+                "3-kurs"
+              ]
             },
             {
               "title": "TODO(owner): High school name",
@@ -105,7 +151,7 @@
         {
           "type": "text",
           "heading": "Nega «Axborot tizimlari»",
-          "text": "Axborot tizimlari biznes va texnologiya tutashgan joyda turadi. Tashkilot qanday ishlashini tushunish, foydalanuvchilarga aslida nima kerakligini yozib olish va keyin buni qo‘llab-quvvatlaydigan ma’lumotlar bazasi hamda dasturni loyihalashni yoqtiraman."
+          "text": "Axborot tizimlari biznes va texnologiyalar tutashuvida joylashgan soha. Tashkilot qanday ishlashini tushunish, foydalanuvchilarga aslida nima kerakligini yozib olish va keyin buni qo‘llab-quvvatlaydigan ma’lumotlar bazasi hamda dasturni loyihalashni yoqtiraman."
         }
       ]
     },
@@ -119,19 +165,61 @@
           "type": "cards",
           "heading": "Joriy semestr (2026-yil kuzi)",
           "items": [
-            { "title": "Dasturiy injiniring", "text": "Dasturiy ta’minotning to‘liq hayot sikli: talablar, loyihalash va UML, amalga oshirish, testlash va reliz. Bu sayt — kurs bo‘yicha mening individual loyiham.", "tags": ["O‘qiyapman"] },
-            { "title": "Veb-dasturlash", "text": "PHP va ma’lumotlar bazalari bilan server tomonidagi veb-dasturlash; jamoaviy yakuniy loyihamiz — turlarni bron qilish uchun veb-ilova.", "tags": ["O‘qiyapman"] },
-            { "title": "Sun’iy intellektga asoslangan dasturiy injiniring", "text": "Sun’iy intellekt kod yordamchilaridan mas’uliyat bilan foydalanish: kontekst bilan prompt yozish, yaratilgan kodni tekshirish va natijalarni tasdiqlash.", "tags": ["O‘qiyapman"] },
-            { "title": "Muhandislik laboratoriyasi (Engineering Lab)", "text": "Haftalik laboratoriya topshiriqlari bo‘lgan semestrlik jamoaviy loyiha; men tizimli tahlil va talablar uchun javobgarman.", "tags": ["O‘qiyapman"] }
+            {
+              "title": "Dasturiy injiniring",
+              "text": "Dasturiy ta’minotning to‘liq hayot sikli: talablar, loyihalash va UML, amalga oshirish, testlash va reliz. Bu sayt — kurs bo‘yicha mening individual loyiham.",
+              "tags": [
+                "O‘qiyapman"
+              ]
+            },
+            {
+              "title": "Veb-dasturlash",
+              "text": "PHP va ma’lumotlar bazalari bilan server tomonidagi veb-dasturlash; jamoaviy yakuniy loyihamiz — turlarni bron qilish uchun veb-ilova.",
+              "tags": [
+                "O‘qiyapman"
+              ]
+            },
+            {
+              "title": "Sun’iy intellektga asoslangan dasturiy injiniring",
+              "text": "Sun’iy intellekt kod yordamchilaridan mas’uliyat bilan foydalanish: kontekst bilan prompt yozish, yaratilgan kodni tekshirish va natijalarni tasdiqlash.",
+              "tags": [
+                "O‘qiyapman"
+              ]
+            },
+            {
+              "title": "Muhandislik laboratoriyasi (Engineering Lab)",
+              "text": "Haftalik laboratoriya topshiriqlari bo‘lgan semestrlik jamoaviy loyiha; men tizimli tahlil va talablar uchun javobgarman.",
+              "tags": [
+                "O‘qiyapman"
+              ]
+            }
           ]
         },
         {
           "type": "cards",
-          "heading": "Tugatilgan fanlar",
+          "heading": "Yakunlangan fanlar",
           "items": [
-            { "title": "TODO(owner): Completed subject 1", "text": "TODO(owner): what the course covered and what you learned.", "tags": ["Tugatilgan"] },
-            { "title": "TODO(owner): Completed subject 2", "text": "TODO(owner): what the course covered and what you learned.", "tags": ["Tugatilgan"] },
-            { "title": "TODO(owner): Completed subject 3", "text": "TODO(owner): what the course covered and what you learned.", "tags": ["Tugatilgan"] }
+            {
+              "title": "TODO(owner): Completed subject 1",
+              "text": "TODO(owner): what the course covered and what you learned.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "TODO(owner): Completed subject 2",
+              "text": "TODO(owner): what the course covered and what you learned.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "TODO(owner): Completed subject 3",
+              "text": "TODO(owner): what the course covered and what you learned.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            }
           ]
         }
       ]
@@ -146,24 +234,53 @@
           "type": "cards",
           "heading": "Darsdan tashqari faoliyat",
           "items": [
-            { "title": "«Focus» jamoasiga rahbarlik", "text": "Mijozlarga veb-saytlar va mobil ilovalar yaratib, ularning ishini raqamlashtirishga yordam beradigan kichik jamoani tuzdim va boshqaraman. Jamoada dasturchi, SMM mutaxassislari va marketologlar bor.", "tags": ["Yetakchilik", "Tadbirkorlik"] },
-            { "title": "BilimBase loyihasini boshlash", "text": "Talabalar, o‘qituvchilar va menejerlar uchun BilimBase onlayn ta’lim platformasini boshladim va uning ishlab chiqilishi hamda relizlarini muvofiqlashtiraman.", "tags": ["EdTech", "Mahsulot"] }
+            {
+              "title": "«Focus» jamoasiga rahbarlik",
+              "text": "Mijozlarga veb-saytlar va mobil ilovalar yaratib, ularning ishini raqamlashtirishga yordam beradigan kichik jamoani tuzdim va boshqaraman. Jamoada dasturchi, SMM mutaxassislari va marketologlar bor.",
+              "tags": [
+                "Yetakchilik",
+                "Tadbirkorlik"
+              ]
+            },
+            {
+              "title": "BilimBase’ga asos solish",
+              "text": "Talabalar, o‘qituvchilar va menejerlar uchun BilimBase onlayn ta’lim platformasiga asos soldim va uning ishlab chiqilishi hamda relizlarini muvofiqlashtiraman.",
+              "tags": [
+                "EdTech",
+                "Mahsulot"
+              ]
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Yutuqlar",
           "items": [
-            { "title": "BilimBase uchun mualliflik huquqini ro‘yxatdan o‘tkazish arizasi", "text": "BilimBase’ni kompyuter dasturi sifatida Qazpatentda (Qozog‘iston Milliy intellektual mulk instituti) ro‘yxatdan o‘tkazish uchun ariza tayyorlayapman. Holati: jarayonda.", "tags": ["2026"] },
-            { "title": "TODO(owner): Achievement", "text": "TODO(owner): olympiad, certificate, competition or award — only if true and you are comfortable publishing it." }
+            {
+              "title": "BilimBase uchun mualliflik huquqini ro‘yxatdan o‘tkazish arizasi",
+              "text": "BilimBase’ni kompyuter dasturi sifatida Qazpatentda (Qozog‘iston Milliy intellektual mulk instituti) ro‘yxatdan o‘tkazish uchun ariza tayyorlayapman. Holati: jarayonda.",
+              "tags": [
+                "2026"
+              ]
+            },
+            {
+              "title": "TODO(owner): Achievement",
+              "text": "TODO(owner): olympiad, certificate, competition or award — only if true and you are comfortable publishing it."
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Qiziqishlar",
           "items": [
-            { "title": "TODO(owner): Hobby 1", "text": "TODO(owner): one sentence." },
-            { "title": "TODO(owner): Hobby 2", "text": "TODO(owner): one sentence." }
+            {
+              "title": "TODO(owner): Hobby 1",
+              "text": "TODO(owner): one sentence."
+            },
+            {
+              "title": "TODO(owner): Hobby 2",
+              "text": "TODO(owner): one sentence."
+            }
           ]
         }
       ]
@@ -172,7 +289,7 @@
       "title": "Loyihalar — Jahongir Shakarbekov",
       "description": "Jahongir Shakarbekovning roli, texnologiyalari va holati ko‘rsatilgan jamoaviy va shaxsiy dasturiy loyihalari.",
       "heading": "Loyihalar",
-      "lead": "Har bir kartochkada mening shaxsiy rolim ko‘rsatilgan. Jamoaviy ish butun jamoaga tegishli.",
+      "lead": "Har bir kartochkada mening shaxsiy rolim ko‘rsatilgan. Jamoaviy ish natijasi — butun jamoaning xizmati.",
       "sections": [
         {
           "type": "projects",
@@ -181,27 +298,49 @@
             {
               "title": "BilimBase — onlayn ta’lim platformasi",
               "meta": "Rol: asoschi va mahsulot egasi · Holati: ishga tushirilgan, rivojlanmoqda",
-              "text": "Talabalar, o‘qituvchilar va menejerlar kurslar bilan ishlaydigan va o‘rnatilgan chat orqali bir-biri bilan muloqot qiladigan veb-platforma. Funksiyalarni belgilayman, kichik jamoani muvofiqlashtiraman va relizlarni prodakshn-serverga o‘zim joylashtiraman.",
-              "tags": ["Veb-platforma", "EdTech", "Deploy"],
-              "link": { "href": "https://learnm.online", "label": "learnm.online saytiga o‘tish" }
+              "text": "Talabalar, o‘qituvchilar va menejerlar kurslar bilan ishlaydigan va o‘rnatilgan chat orqali bir-biri bilan muloqot qiladigan veb-platforma. Funksiyalarni belgilayman, kichik jamoani muvofiqlashtiraman va relizlarni ishchi (production) serverga o‘zim joylashtiraman.",
+              "tags": [
+                "Veb-platforma",
+                "EdTech",
+                "Joylashtirish"
+              ],
+              "link": {
+                "href": "https://learnm.online",
+                "label": "learnm.online saytiga o‘tish"
+              }
             },
             {
               "title": "Kinoteatr chiptalarini sotish tizimi",
-              "meta": "Rol: tizimli tahlil va talablar · 5 kishilik jamoa · Engineering Lab, 2026",
+              "meta": "Rol: tizimli tahlil va talablar · 5 kishilik jamoa · Engineering Lab, 2026 · Holati: ishlab chiqilmoqda",
               "text": "Oilaviy va guruh chegirma paketlari bo‘lgan kinoteatr chiptalarini bron qilish tizimi. Talablarni yozdim, ma’lumotlar bazasining dastlabki jadvallarini loyihaladim, admin panel frontendini yaratdim va jamoadoshlarim bilan birga test ma’lumotlarini tayyorladim.",
-              "tags": ["Talablar", "Ma’lumotlar bazasini loyihalash", "Admin panel"]
+              "tags": [
+                "Talablar",
+                "Ma’lumotlar bazasini loyihalash",
+                "Admin paneli"
+              ]
             },
             {
               "title": "Yandex Travel (Yan_Travel) — turlarni bron qilish sayti",
-              "meta": "Rol: ma’lumotlar bazasi, backend, xavfsizlik va JSON API · Jamoaviy loyiha · Web Programming, 2026",
+              "meta": "Rol: ma’lumotlar bazasi, backend, xavfsizlik va JSON API · Jamoaviy loyiha · Veb-dasturlash, 2026 · Holati: ishlab chiqilmoqda, yakuniy loyiha 2026",
               "text": "PHP va SQLite asosida yaratilgan turlarni qidirish va bron qilish veb-ilovasi. Mening qismim — ma’lumotlar bazasi sxemasi, server mantiqi, kiritilgan ma’lumotlarni tekshirish va xavfsizlik, shuningdek frontend foydalanadigan JSON API.",
-              "tags": ["PHP", "SQLite", "REST/JSON", "Xavfsizlik"]
+              "tags": [
+                "PHP",
+                "SQLite",
+                "REST/JSON",
+                "Xavfsizlik"
+              ]
             },
             {
               "title": "Ushbu shaxsiy sayt",
-              "meta": "Rol: yagona muallif · Software Engineering TSIS #01, 2026",
+              "meta": "Rol: yagona muallif · Dasturiy injiniring, TSIS #01, 2026 · Holati: chiqarilgan, 2026-yil dekabr",
               "text": "JSON mazmunidan kichik Python yig‘ish skripti orqali yaratiladigan ko‘p tilli statik sayt. Sun’iy intellekt yordamchisi bilan vayb-koding usulida yaratilgan, so‘ng tekshirilgan, testlangan va InfinityFree xostingiga joylashtirilgan.",
-              "tags": ["HTML", "CSS", "JavaScript", "Python", "i18n"]
+              "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Python",
+                "i18n"
+              ]
             }
           ]
         }
@@ -211,23 +350,39 @@
       "title": "Kelajak rejalari — Jahongir Shakarbekov",
       "description": "Jahongir Shakarbekovning kelajakdagi o‘qish va kasbiy rejalari.",
       "heading": "Kelajak rejalari",
-      "lead": "Keyingi qadamlarim.",
+      "lead": "Keyingi maqsadlarim.",
       "sections": [
         {
           "type": "timeline",
           "heading": "Keyingi qadamlar",
           "items": [
-            { "title": "Akademik mobillik semestri", "meta": "2027-yil bahori · rejalashtirilgan", "text": "Chet eldagi hamkor universitetda bir semestr akademik mobillik dasturiga tayyorlanyapman va «Axborot tizimlari» dasturimga mos keladigan kurslarni tanlayapman." },
-            { "title": "Mobil dasturlash", "meta": "2027", "text": "Flutter yordamida krossplatforma mobil dasturlashni o‘zlashtirish va uni «Focus» jamoasining haqiqiy mijoz loyihalarida qo‘llash." },
-            { "title": "BilimBase’ni rivojlantirish", "meta": "Doimiy", "text": "Haqiqiy o‘qituvchilar va talabalarning fikr-mulohazalari asosida BilimBase’ni takomillashtirish va uni barqaror mahsulotga aylantirish." },
-            { "title": "KBTUni bitirish", "meta": "2028", "text": "Ishga tushirilgan loyihalardan iborat kuchli portfolio bilan «Axborot tizimlari» bo‘yicha bakalavr darajasini olish." }
+            {
+              "title": "Akademik mobillik semestri",
+              "meta": "2027-yil bahori · rejalashtirilgan",
+              "text": "Chet eldagi hamkor universitetda bir semestr akademik mobillik dasturiga tayyorlanyapman va «Axborot tizimlari» dasturimga mos keladigan kurslarni tanlayapman."
+            },
+            {
+              "title": "Mobil dasturlash",
+              "meta": "2027",
+              "text": "Flutter yordamida krossplatformali mobil dasturlashni o‘zlashtirish va uni «Focus» jamoasining haqiqiy mijoz loyihalarida qo‘llash."
+            },
+            {
+              "title": "BilimBase’ni rivojlantirish",
+              "meta": "Davom etmoqda",
+              "text": "Haqiqiy o‘qituvchilar va talabalarning fikr-mulohazalari asosida BilimBase’ni takomillashtirish va uni barqaror mahsulotga aylantirish."
+            },
+            {
+              "title": "KBTUni bitirish",
+              "meta": "2028",
+              "text": "Ishga tushirilgan loyihalardan iborat kuchli portfolio bilan «Axborot tizimlari» bo‘yicha bakalavr darajasini olish."
+            }
           ]
         }
       ]
     },
     "contact": {
       "title": "Aloqa — Jahongir Shakarbekov",
-      "description": "Jahongir Shakarbekov bilan qanday bog‘lanish mumkin va ushbu saytning maxfiylik bayonoti.",
+      "description": "Jahongir Shakarbekov bilan qanday bog‘lanish mumkin va ushbu saytning maxfiylik siyosati.",
       "heading": "Aloqa",
       "lead": "Men bilan bog‘lanishning eng yaxshi usuli — elektron pochta. Odatda bir necha kun ichida javob beraman.",
       "sections": [
@@ -235,8 +390,20 @@
           "type": "links",
           "heading": "Kasbiy havolalar",
           "items": [
-            { "title": "Universitet pochtasi", "text": "z_shakarbekov@kbtu.kz", "link": { "href": "mailto:z_shakarbekov@kbtu.kz", "label": "z_shakarbekov@kbtu.kz" } },
-            { "title": "GitHub", "text": "github.com/Zhakha749", "link": { "href": "https://github.com/Zhakha749", "label": "github.com/Zhakha749" } }
+            {
+              "title": "Universitet pochtasi",
+              "link": {
+                "href": "mailto:z_shakarbekov@kbtu.kz",
+                "label": "z_shakarbekov@kbtu.kz"
+              }
+            },
+            {
+              "title": "GitHub",
+              "link": {
+                "href": "https://github.com/Zhakha749",
+                "label": "github.com/Zhakha749"
+              }
+            }
           ]
         },
         {
@@ -246,8 +413,8 @@
         {
           "type": "text",
           "id": "privacy",
-          "heading": "Maxfiylik bayonoti",
-          "text": "Bu sayt cookie fayllari, analitika yoki uchinchi tomon xizmatlaridan foydalanmaydi, shaxsiy ma’lumotlarni yig‘maydi va saqlamaydi. Aloqa formasi faqat sizning o‘z pochta ilovangizda xat tayyorlaydi; uni yuborish-yubormaslikni o‘zingiz hal qilasiz. Til va mavzu tanlovingiz faqat brauzeringizning mahalliy xotirasida saqlanadi va qurilmangizdan chiqmaydi. Men faqat bo‘lishishga tayyor bo‘lgan ma’lumotlarni e’lon qilaman: telefon raqami, uy manzili, identifikatsiya raqamlari, baholar va hujjatlar e’lon qilinmaydi."
+          "heading": "Maxfiylik siyosati",
+          "text": "Bu sayt cookie fayllari, analitika yoki uchinchi tomon xizmatlaridan foydalanmaydi, shaxsiy ma’lumotlarni yig‘maydi va saqlamaydi. Aloqa formasi faqat sizning o‘z pochta ilovangizda xat tayyorlaydi; uni yuborish-yubormaslikni o‘zingiz hal qilasiz. Til va mavzu tanlovingiz faqat brauzeringizning mahalliy xotirasida saqlanadi va qurilmangizdan chiqmaydi. Men faqat baham ko‘rishga tayyor bo‘lgan ma’lumotlarni e’lon qilaman: telefon raqami, uy manzili, identifikatsiya raqamlari, baholar va hujjatlar e’lon qilinmaydi."
         }
       ]
     }

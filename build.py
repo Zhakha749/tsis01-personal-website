@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
 """Build the static multilingual site.
 
-Usage:  python3 build.py            -> writes dist/
+Usage:  python3 build.py            -> writes dist/ (unfinished TODO(owner) items are
+                                       skipped with a warning)
         SITE_URL=https://example.com python3 build.py
                                     -> same, with absolute hreflang/canonical URLs
+        SITE_URL=https://example.com python3 build.py --release
+                                    -> release gate: exits 1 if any TODO(owner) is
+                                       left in content/*.json or SITE_URL is empty
+
+The build always exits 1 if the content files of different languages have
+different key structures, if an internal link names an unknown page, or if an
+external link uses a scheme other than https: or mailto:.
 
 Standard library only. Reads every content/<code>.json, renders
 dist/<code>/<page>.html, dist/index.html (language chooser), dist/404.html,
 copies src/static/{css,js,img} to dist/assets/ and src/static/.htaccess to dist/.
 """
 
+import argparse
 import json
 import os
 import shutil
@@ -48,6 +57,38 @@ def key_paths(obj, prefix=""):
         for i, v in enumerate(obj):
             paths |= key_paths(v, f"{prefix}[{i}]")
     return paths
+
+
+def placeholder_paths(obj, prefix=""):
+    """Key paths of every string value that still contains the placeholder mark."""
+    if isinstance(obj, str):
+        return [prefix] if PLACEHOLDER_MARK in obj else []
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out += placeholder_paths(v, f"{prefix}.{k}" if prefix else k)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out += placeholder_paths(v, f"{prefix}[{i}]")
+    return out
+
+
+def link_errors(obj, prefix=""):
+    """Check every "link" object in a content tree (R-12): known pages, https:/mailto: only."""
+    errors = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            p = f"{prefix}.{k}" if prefix else k
+            if k == "link":
+                problem = templates.link_error(v)
+                if problem:
+                    errors.append(f"{p}: {problem}")
+            else:
+                errors += link_errors(v, p)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            errors += link_errors(v, f"{prefix}[{i}]")
+    return errors
 
 
 def contains_placeholder(obj):
@@ -90,7 +131,7 @@ def strip_placeholders(content):
     return content
 
 
-def load_contents():
+def load_contents(release=False):
     files = sorted(CONTENT_DIR.glob("*.json"))
     if not files:
         raise SystemExit("error: no content/*.json files found")
@@ -106,31 +147,56 @@ def load_contents():
             raise SystemExit(f"error: {path.name} is missing pages: {', '.join(missing)}")
         contents[code] = data
 
+    errors = []
     # All languages must share the same keys (compare against the first file).
     codes = list(contents)
     ref = key_paths(contents[codes[0]])
     for code in codes[1:]:
         other = key_paths(contents[code])
         if other != ref:
-            diff = sorted(ref ^ other)[:10]
-            warn(f"{code}.json keys differ from {codes[0]}.json, e.g.: {', '.join(diff)}")
+            only_ref = sorted(ref - other)[:5]
+            only_other = sorted(other - ref)[:5]
+            errors.append(
+                f"{code}.json keys differ from {codes[0]}.json; "
+                f"missing: {', '.join(only_ref) or '-'}; extra: {', '.join(only_other) or '-'}"
+            )
+
+    # Links: internal pages must exist, external hrefs must be https: or mailto:.
+    for code in codes:
+        errors += [f"{code}.json: {e}" for e in link_errors(contents[code])]
+
+    if release:
+        for code in codes:
+            paths = placeholder_paths(contents[code])
+            if paths:
+                more = f" (+{len(paths) - 3} more)" if len(paths) > 3 else ""
+                errors.append(
+                    f"{code}.json: {len(paths)} {PLACEHOLDER_MARK} value(s) left, e.g. {', '.join(paths[:3])}{more}"
+                )
+        for code in codes:
+            if not contact_email(contents[code], quiet=True):
+                errors.append(f"{code}.json: site.contact_email is missing or invalid")
+        if not SITE_URL:
+            errors.append("SITE_URL is empty; a release build needs it for canonical/hreflang URLs")
+
+    if errors:
+        for e in errors:
+            print(f"error: {e}", file=sys.stderr)
+        raise SystemExit(f"build failed: {len(errors)} error(s)")
 
     order = [c for c in LANGUAGE_ORDER if c in contents] + sorted(c for c in contents if c not in LANGUAGE_ORDER)
     return [strip_placeholders(contents[c]) for c in order]
 
 
-def contact_email(content):
-    """Address from the contact page's first link (expected to be a mailto: link)."""
-    for section in content["pages"]["contact"].get("sections", []):
-        for item in section.get("items", []):
-            href = (item.get("link") or {}).get("href", "")
-            if href:
-                if href.startswith("mailto:"):
-                    return href[len("mailto:"):].split("?")[0]
-                warn(f"[{content['lang']['code']}] first contact link is not mailto: ({href})")
-                return ""
-    warn(f"[{content['lang']['code']}] contact page has no link; form will have no address")
-    return ""
+def contact_email(content, quiet=False):
+    """Contact-form recipient from the explicit site.contact_email key (R-18)."""
+    email = str((content.get("site") or {}).get("contact_email", "")).strip()
+    if not email or "@" not in email or any(c in email for c in " ?&<>\"\r\n"):
+        if not quiet:
+            warn(f"[{content['lang']['code']}] site.contact_email is missing or invalid ({email!r}); "
+                 "the contact form will only show the ui.form.no_address message")
+        return ""
+    return email
 
 
 def url(path):
@@ -153,8 +219,8 @@ def write(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def build():
-    contents = load_contents()
+def build(release=False):
+    contents = load_contents(release)
     codes = [c["lang"]["code"] for c in contents]
     languages = [(c["lang"]["code"], c["lang"]["name"]) for c in contents]
     default_code = DEFAULT_LANG if DEFAULT_LANG in codes else codes[0]
@@ -187,5 +253,16 @@ def build():
     print(f"Built {count} pages for {', '.join(codes)} + index.html + 404.html -> {DIST_DIR}")
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build the static site into dist/.")
+    parser.add_argument(
+        "--release",
+        action="store_true",
+        help=f"fail (exit 1) if any {PLACEHOLDER_MARK} remains in content/*.json or SITE_URL is empty",
+    )
+    args = parser.parse_args(argv)
+    build(release=args.release)
+
+
 if __name__ == "__main__":
-    build()
+    main()

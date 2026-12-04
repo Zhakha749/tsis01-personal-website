@@ -4,16 +4,17 @@
     "name": "English",
     "dir": "ltr"
   },
+  "site": {
+    "contact_email": "z_shakarbekov@kbtu.kz"
+  },
   "ui": {
     "site_name": "Zhakhongir Shakarbekov",
     "skip_link": "Skip to main content",
     "nav_label": "Main navigation",
-    "menu_open": "Open menu",
-    "menu_close": "Close menu",
+    "menu": "Menu",
     "language_label": "Language",
-    "theme_toggle": "Switch between light and dark theme",
-    "theme_light": "Light",
-    "theme_dark": "Dark",
+    "theme_light": "Light theme",
+    "theme_dark": "Dark theme",
     "nav": {
       "index": "Home",
       "education": "Education",
@@ -42,6 +43,7 @@
       "too_long": "This text is too long.",
       "error_summary": "Please correct the highlighted fields.",
       "success": "Your e-mail app should open now. If it does not, write directly to the address shown on this page.",
+      "no_address": "The message could not be prepared automatically. Please write directly to the e-mail address shown above.",
       "mail_subject_prefix": "Website message"
     },
     "not_found": {
@@ -309,7 +311,7 @@
             },
             {
               "title": "Cinema Ticketing System",
-              "meta": "Role: systems analysis and requirements · Team of 5 · Engineering Lab, 2026",
+              "meta": "Role: systems analysis and requirements · Team of 5 · Engineering Lab, 2026 · Status: in progress",
               "text": "A ticket booking system for a cinema, including family and group bundle discounts. I wrote the requirements, designed the initial database tables, built the admin panel front end and prepared test data together with my teammates.",
               "tags": [
                 "Requirements",
@@ -319,7 +321,7 @@
             },
             {
               "title": "Yandex Travel (Yan_Travel) — tour booking site",
-              "meta": "Role: database, back end, security and JSON API · Team project · Web Programming, 2026",
+              "meta": "Role: database, back end, security and JSON API · Team project · Web Programming, 2026 · Status: in progress, end-term 2026",
               "text": "A tour search and booking web application built with PHP and SQLite. My part covers the database schema, server-side logic, input validation and security, and the JSON API used by the front end.",
               "tags": [
                 "PHP",
@@ -330,7 +332,7 @@
             },
             {
               "title": "This personal website",
-              "meta": "Role: sole author · Software Engineering TSIS #01, 2026",
+              "meta": "Role: sole author · Software Engineering TSIS #01, 2026 · Status: released, December 2026",
               "text": "A multilingual static website generated from JSON content with a small Python build script, vibe-coded with an AI assistant and then reviewed, tested and deployed on InfinityFree.",
               "tags": [
                 "HTML",
@@ -390,7 +392,6 @@
           "items": [
             {
               "title": "University e-mail",
-              "text": "z_shakarbekov@kbtu.kz",
               "link": {
                 "href": "mailto:z_shakarbekov@kbtu.kz",
                 "label": "z_shakarbekov@kbtu.kz"
@@ -398,7 +399,6 @@
             },
             {
               "title": "GitHub",
-              "text": "github.com/Zhakha749",
               "link": {
                 "href": "https://github.com/Zhakha749",
                 "label": "github.com/Zhakha749"

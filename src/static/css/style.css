@@ -6,9 +6,10 @@
   --bg: #ffffff;
   --surface: #f4f6f9;
   --border: #d5dae1;
-  --text: #1a1d23;        /* 16.5:1 on --bg */
+  --text: #1a1d23;        /* 16.9:1 on --bg (ratios verified in review E06) */
   --muted: #4a5261;       /* 7.9:1 on --bg, 7.3:1 on --surface */
-  --accent: #0a58a8;      /* 6.9:1 on --bg, 6.3:1 on --surface */
+  --input-border: #6b7480; /* 4.7:1 on --bg, 4.4:1 on --surface (WCAG 1.4.11, review R-06) */
+  --accent: #0a58a8;      /* 7.1:1 on --bg, 6.5:1 on --surface */
   --accent-contrast: #ffffff;
   --error: #b3261e;       /* 6.5:1 on --bg */
   --focus: #b45309;
@@ -26,9 +27,10 @@
     --bg: #0f1419;
     --surface: #1a2129;
     --border: #344050;
-    --text: #e8ebf0;      /* 15.6:1 */
-    --muted: #b0b8c4;     /* 9.0:1 */
-    --accent: #7fb8ff;    /* 8.9:1 */
+    --text: #e8ebf0;      /* 15.5:1 */
+    --muted: #b0b8c4;     /* 9.3:1 */
+    --input-border: #7d8999; /* 5.2:1 on --bg */
+    --accent: #7fb8ff;    /* 9.0:1 */
     --accent-contrast: #0f1419;
     --error: #ff8a80;
     --focus: #fbbf24;
@@ -44,6 +46,7 @@
   --border: #344050;
   --text: #e8ebf0;
   --muted: #b0b8c4;
+  --input-border: #7d8999;
   --accent: #7fb8ff;
   --accent-contrast: #0f1419;
   --error: #ff8a80;
@@ -232,7 +235,7 @@ button {
 }
 
 @media (max-width: 47.99rem) {
-  /* Row 1: brand + theme + menu buttons; row 2: languages; row 3: nav (defect D-04). */
+  /* Row 1: brand + theme + menu buttons; row 2: languages; row 3: nav (defect DEF-04). */
   .header-tools { display: contents; }
   .header-inner { gap: 0.5rem; }
   .brand { order: 1; margin-right: auto; font-size: 0.92rem; gap: 0.45rem; flex: 1 1 0; min-width: 0; line-height: 1.2; }
@@ -243,7 +246,9 @@ button {
   .lang-switcher { order: 4; flex-basis: 100%; }
   .site-nav { order: 5; }
   .lang-switcher a, .lang-current { padding: 0.3rem 0.45rem; font-size: 0.85rem; }
-  .theme-toggle__text { display: none; } /* icon-only on phones; accessible name stays */
+  .theme-toggle__text { /* icon-only on phones, but the text stays as the accessible name */
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
   .js .menu-toggle { display: inline-flex; }
   .js .site-nav { display: none; }
   .js .site-nav.is-open { display: block; }
@@ -259,7 +264,7 @@ button {
 
 /* ---------- Main content ---------- */
 /* main also has .container, whose shorthand padding would reset the top/bottom
-   padding, so the selector must be at least as specific (defect D-03). */
+   padding, so the selector must be at least as specific (defect DEF-03). */
 main.container { display: block; padding-top: 2.5rem; padding-bottom: 3rem; }
 main:focus { outline: none; }
 
@@ -364,7 +369,7 @@ h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .contact-form { max-width: 40rem; display: grid; gap: 1rem; }
 .form-hint { margin: 0; color: var(--muted); }
 .form-status { margin: 0; font-weight: 600; }
-.form-status:empty { display: none; }
+.form-status:empty { margin: 0; } /* stays in the accessibility tree so the live region is announced (R-07) */
 .field { display: grid; gap: 0.3rem; }
 .field label { font-weight: 600; }
 .field input,
@@ -373,7 +378,7 @@ h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
   font: inherit;
   color: var(--text);
   background: var(--bg);
-  border: 2px solid var(--border);
+  border: 2px solid var(--input-border);
   border-radius: var(--radius);
   padding: 0.6rem 0.75rem;
   min-height: 44px;
@@ -381,7 +386,7 @@ h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .field textarea { resize: vertical; }
 .field [aria-invalid="true"] { border-color: var(--error); }
 .field-error { margin: 0; color: var(--error); font-size: 0.95rem; }
-.field-error:empty { display: none; }
+.field-error:empty { margin: 0; }
 
 .button {
   display: inline-block;
@@ -414,11 +419,9 @@ h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
   font-weight: 600;
   text-decoration: none;
 }
-.chooser__list--js { display: none; }
-.js .chooser__list--js { display: flex; }
 .chooser__label { color: var(--muted); }
 
-.not-found__code { font-size: clamp(3rem, 2rem + 6vw, 6rem); margin: 0 0 1rem; color: var(--accent); }
+.not-found__code { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); margin: 0 0 1rem; color: var(--accent); }
 .nf-grid { display: grid; gap: 1rem; }
 .nf-block {
   padding: 1.25rem;

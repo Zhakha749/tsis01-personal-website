@@ -19,8 +19,15 @@ ErrorDocument 404 /404.html
 
 # Security headers
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'none'"
+  # Review R-11 (accepted): least-privilege policy; nothing loads from data: or other origins.
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; form-action mailto:; base-uri 'none'; frame-ancestors 'none'"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Review R-11 (corrected): HSTS only on HTTPS responses. The reviewer suggested env=HTTPS,
+  # but that environment variable is not set when TLS ends at a front proxy (as on free
+  # hosting), so an Apache 2.4 expression covers both direct TLS and X-Forwarded-Proto.
+  # A short max-age is used first; raise it to 31536000 after the certificate is stable.
+  Header always set Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
 </IfModule>

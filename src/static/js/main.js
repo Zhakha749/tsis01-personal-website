@@ -1,6 +1,6 @@
 /* Personal website behaviour: progressive enhancement only.
  * - adds the 'js' class to <html> (menu collapses only when JS works)
- * - theme toggle (localStorage 'theme', default = OS preference)
+ * - theme action button (localStorage 'theme', default = OS preference)
  * - remembers the language choice (localStorage 'lang') and root redirect
  * - collapsible mobile menu
  * - contact form validation + mailto composition
@@ -55,13 +55,12 @@
     }
   }
 
+  /* Action button: the visible text is the accessible name and names the
+   * theme a click switches to ("Dark theme" while light is active). */
   function updateThemeButton(btn) {
-    var theme = currentTheme();
-    var next = theme === "dark" ? "light" : "dark";
-    btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    var next = currentTheme() === "dark" ? "light" : "dark";
     var text = btn.querySelector(".theme-toggle__text");
     if (text) text.textContent = btn.getAttribute("data-label-" + next) || "";
-    btn.setAttribute("data-next", next);
   }
 
   function initTheme() {
@@ -92,17 +91,15 @@
     }
   }
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Mobile menu (fixed name; only aria-expanded changes) ---------- */
   function initMenu() {
     var btn = document.querySelector(".menu-toggle");
     var nav = document.getElementById("site-nav");
     if (!btn || !nav) return;
-    var label = btn.querySelector(".menu-toggle__label");
 
     function setOpen(open) {
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       nav.classList.toggle("is-open", open);
-      if (label) label.textContent = btn.getAttribute(open ? "data-label-close" : "data-label-open") || "";
     }
     btn.addEventListener("click", function () {
       setOpen(btn.getAttribute("aria-expanded") !== "true");
@@ -117,26 +114,44 @@
 
   /* ---------- Contact form ---------- */
   var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+  var MAX_MAILTO_LENGTH = 2000; /* longer mailto: URLs are truncated by some mail handlers */
 
   function initForm() {
     var form = document.getElementById("contact-form");
     if (!form) return;
+    /* Without JS the browser's own required/type/minlength/maxlength checks
+     * apply; with JS we validate ourselves and show localized messages. */
+    form.noValidate = true;
     var status = document.getElementById("form-status");
-    var fields = ["name", "email", "subject", "message"];
+
+    /* Every control that carries data-max is validated; limits and the
+     * "too short" message come from its data-* attributes. The native
+     * maxlength is lifted so pasted text is not cut off silently: the
+     * localized "too long" error is shown instead. */
+    var fields = [];
+    for (var f = 0; f < form.elements.length; f++) {
+      var control = form.elements[f];
+      if (!control.hasAttribute("data-max")) continue;
+      control.removeAttribute("maxlength");
+      fields.push(control);
+    }
 
     function msg(key) { return form.getAttribute("data-msg-" + key) || ""; }
+    function setStatus(text) { if (status) status.textContent = text; }
+    function value(name) {
+      var el = form.elements[name];
+      return el ? el.value.trim() : "";
+    }
 
     function validateField(el) {
-      var value = el.value.trim();
+      var val = el.value.trim();
       var min = parseInt(el.getAttribute("data-min"), 10) || 0;
       var max = parseInt(el.getAttribute("data-max"), 10) || 0;
-      if (el.required && value === "") return msg("required");
-      if (value === "") return "";
-      if (max && value.length > max) return msg("too-long");
-      if (el.name === "email" && !EMAIL_RE.test(value)) return msg("email-invalid");
-      if (min && value.length < min) {
-        return el.name === "name" ? msg("name-short") : msg("message-short");
-      }
+      if (el.required && val === "") return msg("required");
+      if (val === "") return "";
+      if (max && val.length > max) return msg("too-long");
+      if (el.type === "email" && !EMAIL_RE.test(val)) return msg("email-invalid");
+      if (min && val.length < min) return el.getAttribute("data-msg-short") || msg("required");
       return "";
     }
 
@@ -148,9 +163,7 @@
     }
 
     for (var i = 0; i < fields.length; i++) {
-      var el = form.elements[fields[i]];
-      if (!el) continue;
-      el.addEventListener("input", function () {
+      fields[i].addEventListener("input", function () {
         if (this.getAttribute("aria-invalid") === "true") showError(this, validateField(this));
       });
     }
@@ -159,32 +172,40 @@
       e.preventDefault();
       var firstInvalid = null;
       for (var i = 0; i < fields.length; i++) {
-        var el = form.elements[fields[i]];
-        if (!el) continue;
+        var el = fields[i];
         var error = validateField(el);
         showError(el, error);
         if (error && !firstInvalid) firstInvalid = el;
       }
       if (firstInvalid) {
-        if (status) status.textContent = msg("summary");
+        setStatus(msg("summary"));
         firstInvalid.focus();
         return;
       }
 
       var address = form.getAttribute("data-mailto") || "";
-      if (!address) return;
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
-      var subject = form.elements.subject ? form.elements.subject.value.trim() : "";
-      var message = form.elements.message.value.trim();
+      if (!address) {
+        /* No recipient was built in: say the e-mail could not be prepared and
+         * point to the address on the page (not the "app should open" text). */
+        setStatus(msg("no-address"));
+        return;
+      }
+      var name = value("name");
+      var email = value("email");
       var prefix = form.getAttribute("data-subject-prefix") || "";
-      var fullSubject = prefix + ": " + (subject || name);
-      var body = message + "\n\n— " + name + " <" + email + ">";
-
-      if (status) status.textContent = msg("success");
-      window.location.href = "mailto:" + encodeURIComponent(address).replace(/%40/g, "@") +
+      var fullSubject = prefix + ": " + (value("subject") || name);
+      var body = value("message") + "\n\n— " + name + " <" + email + ">";
+      var mailtoUrl = "mailto:" + encodeURIComponent(address).replace(/%40/g, "@") +
         "?subject=" + encodeURIComponent(fullSubject) +
         "&body=" + encodeURIComponent(body);
+
+      if (mailtoUrl.length > MAX_MAILTO_LENGTH) {
+        /* Too long for some mail apps: do not open a truncated message. */
+        setStatus(msg("no-address"));
+        return;
+      }
+      setStatus(msg("success"));
+      window.location.href = mailtoUrl;
     });
   }
 

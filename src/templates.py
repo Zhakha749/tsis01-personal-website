@@ -11,13 +11,19 @@ from html import escape
 PAGES = ["index", "education", "learning", "activities", "projects", "plans", "contact"]
 
 # Contact form limits (numbers only, no text). Kept in sync with main.js via data-* attributes.
+# The message limit is low enough that a percent-encoded Cyrillic text still
+# gives a usable mailto: URL (main.js also refuses URLs over 2000 characters).
 FORM_FIELDS = [
-    # (field name, input type, autocomplete, required, min length, max length, label key)
-    ("name", "text", "name", True, 2, 100, "name_label"),
-    ("email", "email", "email", True, 0, 254, "email_label"),
-    ("subject", "text", "off", False, 0, 150, "subject_label"),
-    ("message", "textarea", "off", True, 10, 3000, "message_label"),
+    # (field name, input type, autocomplete, required, min length, max length,
+    #  label key, ui.form key of the "too short" message or None)
+    ("name", "text", "name", True, 2, 100, "name_label", "name_short"),
+    ("email", "email", "email", True, 0, 254, "email_label", None),
+    ("subject", "text", "off", False, 0, 150, "subject_label", None),
+    ("message", "textarea", "off", True, 10, 1500, "message_label", "message_short"),
 ]
+
+# Only these schemes may appear in content links (R-12).
+ALLOWED_SCHEMES = ("https:", "mailto:")
 
 
 def esc(value):
@@ -26,7 +32,23 @@ def esc(value):
 
 
 def is_external(href):
-    return href.startswith("http://") or href.startswith("https://")
+    return href.startswith("https://")
+
+
+def link_error(link):
+    """Return a problem description for a content link, or "" if it is acceptable."""
+    if not isinstance(link, dict):
+        return f"link is not an object: {link!r}"
+    if "page" in link:
+        if link["page"] not in PAGES:
+            return f"unknown internal page {link['page']!r} (allowed: {', '.join(PAGES)})"
+        return ""
+    href = link.get("href", "")
+    if not href:
+        return "link has neither 'page' nor 'href'"
+    if not href.lower().startswith(ALLOWED_SCHEMES):
+        return f"href {href!r} must start with one of: {', '.join(ALLOWED_SCHEMES)}"
+    return ""
 
 
 # --------------------------------------------------------------------------
@@ -35,17 +57,20 @@ def is_external(href):
 
 def render_link(link, ui, css_class=""):
     """Render an internal ({"page": ...}) or external ({"href": ...}) link."""
+    problem = link_error(link)
+    if problem:  # build.py validates first; this is defence in depth
+        raise ValueError(problem)
     cls = f' class="{esc(css_class)}"' if css_class else ""
     label = esc(link.get("label", ""))
     if "page" in link:
         return f'<a{cls} href="{esc(link["page"])}.html">{label}</a>'
-    href = link.get("href", "")
+    href = link["href"]
     if is_external(href):
         return (
             f'<a{cls} href="{esc(href)}" target="_blank" rel="noopener noreferrer">{label}'
             f'<span class="visually-hidden"> ({esc(ui["external_link_note"])})</span></a>'
         )
-    # mailto: and any other scheme: same tab, no target
+    # mailto: same tab, no target
     return f'<a{cls} href="{esc(href)}">{label}</a>'
 
 
@@ -77,45 +102,39 @@ def render_facts(section, ui, ctx):
     return f'<dl class="facts">{rows}</dl>\n'
 
 
+def render_item(item, ui, *, cls, article=False):
+    """One list item with title, optional meta, text, tags and link (shared by cards/timeline/projects)."""
+    parts = [f'<h3>{esc(item.get("title"))}</h3>']
+    if item.get("meta"):
+        parts.append(f'<p class="meta">{esc(item["meta"])}</p>')
+    if item.get("text"):
+        parts.append(f'<p>{esc(item["text"])}</p>')
+    parts.append(render_tags(item.get("tags")))
+    if item.get("link"):
+        parts.append(f'<p class="card__link">{render_link(item["link"], ui)}</p>')
+    body = "".join(parts)
+    if article:
+        body = f"<article>{body}</article>"
+    return f'<li class="{esc(cls)}">{body}</li>'
+
+
+def render_items(section, ui, *, list_tag, list_cls, item_cls, article=False):
+    items = "".join(render_item(i, ui, cls=item_cls, article=article) for i in section.get("items", []))
+    return f'<{list_tag} class="{esc(list_cls)}">{items}</{list_tag}>\n'
+
+
 def render_cards(section, ui, ctx):
-    out = []
-    for item in section.get("items", []):
-        parts = [f'<h3>{esc(item.get("title"))}</h3>']
-        if item.get("text"):
-            parts.append(f'<p>{esc(item["text"])}</p>')
-        parts.append(render_tags(item.get("tags")))
-        if item.get("link"):
-            parts.append(f'<p class="card__link">{render_link(item["link"], ui)}</p>')
-        out.append(f'<li class="card">{"".join(parts)}</li>')
-    return f'<ul class="cards">{"".join(out)}</ul>\n'
+    return render_items(section, ui, list_tag="ul", list_cls="cards", item_cls="card")
 
 
 def render_timeline(section, ui, ctx):
-    out = []
-    for item in section.get("items", []):
-        parts = [f'<h3>{esc(item.get("title"))}</h3>']
-        if item.get("meta"):
-            parts.append(f'<p class="meta">{esc(item["meta"])}</p>')
-        if item.get("text"):
-            parts.append(f'<p>{esc(item["text"])}</p>')
-        parts.append(render_tags(item.get("tags")))
-        out.append(f'<li class="timeline__item">{"".join(parts)}</li>')
-    return f'<ol class="timeline">{"".join(out)}</ol>\n'
+    return render_items(section, ui, list_tag="ol", list_cls="timeline", item_cls="timeline__item")
 
 
 def render_projects(section, ui, ctx):
-    out = []
-    for item in section.get("items", []):
-        parts = [f'<h3>{esc(item.get("title"))}</h3>']
-        if item.get("meta"):
-            parts.append(f'<p class="meta">{esc(item["meta"])}</p>')
-        if item.get("text"):
-            parts.append(f'<p>{esc(item["text"])}</p>')
-        parts.append(render_tags(item.get("tags")))
-        if item.get("link"):
-            parts.append(f'<p class="card__link">{render_link(item["link"], ui)}</p>')
-        out.append(f'<li class="card card--project"><article>{"".join(parts)}</article></li>')
-    return f'<ul class="cards cards--projects">{"".join(out)}</ul>\n'
+    return render_items(
+        section, ui, list_tag="ul", list_cls="cards cards--projects", item_cls="card card--project", article=True
+    )
 
 
 def render_links(section, ui, ctx):
@@ -137,26 +156,31 @@ def render_text(section, ui, ctx):
 def render_form(section, ui, ctx):
     f = ui["form"]
     email = ctx.get("contact_email", "")
+    if not email:
+        # Without a recipient the form cannot work (and without JS it would GET-submit to
+        # this page), so it is not rendered at all; the contact links remain (E04 follow-up).
+        return ""
     data = {
         "data-mailto": email,
         "data-msg-required": f["required"],
-        "data-msg-name-short": f["name_short"],
         "data-msg-email-invalid": f["email_invalid"],
-        "data-msg-message-short": f["message_short"],
         "data-msg-too-long": f["too_long"],
         "data-msg-summary": f["error_summary"],
         "data-msg-success": f["success"],
+        "data-msg-no-address": f["no_address"],
         "data-subject-prefix": f["mail_subject_prefix"],
     }
     attrs = " ".join(f'{k}="{esc(v)}"' for k, v in data.items())
     action = f' action="mailto:{esc(email)}" method="post" enctype="text/plain"' if email else ""
     fields = []
-    for name, ftype, autocomplete, required, minlen, maxlen, label_key in FORM_FIELDS:
+    for name, ftype, autocomplete, required, minlen, maxlen, label_key, short_key in FORM_FIELDS:
         fid = f"cf-{name}"
-        req = ' required aria-required="true"' if required else ""
+        req = " required" if required else ""
+        minattr = f' minlength="{minlen}"' if minlen > 0 else ""
+        short = f' data-msg-short="{esc(f[short_key])}"' if short_key else ""
         common = (
-            f'id="{fid}" name="{name}" autocomplete="{autocomplete}"{req} '
-            f'aria-describedby="{fid}-error" data-min="{minlen}" data-max="{maxlen}"'
+            f'id="{fid}" name="{name}" autocomplete="{autocomplete}"{req} maxlength="{maxlen}"{minattr} '
+            f'aria-describedby="{fid}-error" data-min="{minlen}" data-max="{maxlen}"{short}'
         )
         if ftype == "textarea":
             control = f'<textarea {common} rows="6"></textarea>'
@@ -164,10 +188,10 @@ def render_form(section, ui, ctx):
             control = f'<input type="{ftype}" {common}>'
         fields.append(
             f'<div class="field"><label for="{fid}">{esc(f[label_key])}</label>{control}'
-            f'<p class="field-error" id="{fid}-error" aria-live="polite"></p></div>'
+            f'<p class="field-error" id="{fid}-error"></p></div>'
         )
     return (
-        f'<form id="contact-form" class="contact-form"{action} novalidate {attrs}>'
+        f'<form id="contact-form" class="contact-form"{action} {attrs}>'
         f'<p class="form-hint">{esc(f["hint"])}</p>'
         f'<p class="form-status" id="form-status" role="status" aria-live="polite"></p>'
         f'{"".join(fields)}'
@@ -198,7 +222,7 @@ def render_section(section, index, ui, ctx):
 # Layout
 # --------------------------------------------------------------------------
 
-def render_head(*, lang_code, title, description, asset_prefix, alternates, canonical=""):
+def render_head(*, title, description, asset_prefix, alternates, canonical=""):
     alt = "".join(
         f'<link rel="alternate" hreflang="{esc(code)}" href="{esc(href)}">\n' for code, href in alternates
     )
@@ -256,20 +280,19 @@ def render_lang_switcher(ui, current_code, languages, page):
 
 def render_menu_button(ui):
     return (
-        f'<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" '
-        f'data-label-open="{esc(ui["menu_open"])}" data-label-close="{esc(ui["menu_close"])}">'
+        f'<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">'
         f'<span class="menu-toggle__bars" aria-hidden="true"></span>'
-        f'<span class="visually-hidden menu-toggle__label">{esc(ui["menu_open"])}</span></button>'
+        f'<span class="visually-hidden menu-toggle__label">{esc(ui["menu"])}</span></button>'
     )
 
 
 def render_theme_button(ui):
+    """Action button: its visible text is its name and says what a click does (main.js updates it)."""
     return (
-        f'<button type="button" class="theme-toggle" aria-pressed="false" '
+        f'<button type="button" class="theme-toggle" '
         f'data-label-light="{esc(ui["theme_light"])}" data-label-dark="{esc(ui["theme_dark"])}">'
         f'<span class="theme-toggle__icon" aria-hidden="true"></span>'
-        f'<span class="theme-toggle__text" aria-hidden="true">{esc(ui["theme_dark"])}</span>'
-        f'<span class="visually-hidden">{esc(ui["theme_toggle"])}</span></button>'
+        f'<span class="theme-toggle__text">{esc(ui["theme_dark"])}</span></button>'
     )
 
 
@@ -296,7 +319,6 @@ def render_page(content, page, languages, alternates, ctx):
         "<!DOCTYPE html>\n"
         f'<html lang="{esc(lang["code"])}" dir="{esc(lang.get("dir", "ltr"))}" data-page="{esc(page)}">\n'
         + render_head(
-            lang_code=lang["code"],
             title=data["title"],
             description=data["description"],
             asset_prefix=asset_prefix,
@@ -341,7 +363,6 @@ def render_root(contents, default_code, alternates):
         f'<html lang="{esc(default_code)}" data-page="root" data-langs="{esc(codes)}" '
         f'data-default-lang="{esc(default_code)}">\n'
         + render_head(
-            lang_code=default_code,
             title=ui["site_name"],
             description=default["pages"]["index"]["description"],
             asset_prefix="assets/",
@@ -355,8 +376,7 @@ def render_root(contents, default_code, alternates):
         '<main id="main" class="container chooser" tabindex="-1">\n'
         f'<h1>{esc(ui["site_name"])}</h1>\n'
         f'<p class="chooser__label">{labels}</p>\n'
-        f'<noscript><ul class="chooser__list">{links}</ul></noscript>\n'
-        f'<ul class="chooser__list chooser__list--js">{links}</ul>\n'
+        f'<ul class="chooser__list">{links}</ul>\n'
         "</main>\n</body>\n</html>\n"
     )
 
@@ -365,7 +385,8 @@ def render_404(contents, default_code):
     """Multilingual 404 page. Uses root-absolute paths because it is served at any URL."""
     default = next(c for c in contents if c["lang"]["code"] == default_code)
     ui = default["ui"]
-    title = " · ".join(c["ui"]["not_found"]["title"] for c in contents)
+    nf_default = ui["not_found"]["title"]
+    title = f"404 · {nf_default}"
     blocks = []
     for c in contents:
         code = c["lang"]["code"]
@@ -381,7 +402,6 @@ def render_404(contents, default_code):
         "<!DOCTYPE html>\n"
         f'<html lang="{esc(default_code)}" data-page="404">\n'
         + render_head(
-            lang_code=default_code,
             title=title,
             description=ui["not_found"]["text"],
             asset_prefix="/assets/",
@@ -393,7 +413,7 @@ def render_404(contents, default_code):
         + render_brand(ui, "/", "/assets/")
         + "</div></header>\n"
         '<main id="main" class="container not-found" tabindex="-1">\n'
-        '<h1 class="not-found__code">404</h1>\n'
+        f'<h1 class="not-found__code">404 · <span lang="{esc(default_code)}">{esc(nf_default)}</span></h1>\n'
         f'<div class="nf-grid">{"".join(blocks)}</div>\n'
         "</main>\n</body>\n</html>\n"
     )

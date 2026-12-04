@@ -11,8 +11,14 @@ Exit code 1 if any test fails. Covers AC-02, AC-03, AC-04, AC-06, AC-07,
 AC-08, AC-10, FR-11 (theme), NFR-01 (overflow), NFR-08 (no-JS reading).
 """
 
+import functools
+import http.server
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
+import threading
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, unquote
 
@@ -152,9 +158,10 @@ def t_mobile_menu(browser):
         visible = [links.nth(i).is_visible() for i in range(links.count())]
         if links.count() != 7 or not all(visible):
             out.append(f"{code}: {links.count()} nav links, visible={visible}")
+        # R-09: fixed accessible name ui.menu; only aria-expanded changes
         label = page.locator(".menu-toggle__label").inner_text()
-        if label != C[code]["ui"]["menu_close"]:
-            out.append(f"{code}: button label after opening {label!r} != {C[code]['ui']['menu_close']!r}")
+        if label != C[code]["ui"]["menu"]:
+            out.append(f"{code}: button label after opening {label!r} != {C[code]['ui']['menu']!r}")
         # reach a page in two taps (NFR-02)
         links.nth(PAGES.index("plans")).click()
         page.wait_for_load_state()
@@ -390,9 +397,15 @@ def t_theme(browser):
         if page.evaluate("document.documentElement.getAttribute('data-theme')") is not None:
             out.append(f"{scheme} OS: data-theme set before any choice")
         bg_default = page.evaluate("getComputedStyle(document.body).backgroundColor")
-        pressed = page.get_attribute(".theme-toggle", "aria-pressed")
-        if pressed != ("true" if scheme == "dark" else "false"):
-            out.append(f"{scheme} OS: aria-pressed={pressed!r} at start")
+        # R-05: action button, no aria-pressed; visible text (not aria-hidden) names the action
+        if page.get_attribute(".theme-toggle", "aria-pressed") is not None:
+            out.append(f"{scheme} OS: theme button still has aria-pressed")
+        if page.get_attribute(".theme-toggle__text", "aria-hidden") is not None:
+            out.append(f"{scheme} OS: theme button text is aria-hidden")
+        start = page.locator(".theme-toggle__text").inner_text()
+        want_start = C["en"]["ui"]["theme_dark" if scheme == "light" else "theme_light"]
+        if start != want_start:
+            out.append(f"{scheme} OS: toggle text {start!r} at start, expected action label {want_start!r}")
         page.click(".theme-toggle")
         other = "dark" if scheme == "light" else "light"
         dt = page.evaluate("document.documentElement.getAttribute('data-theme')")
@@ -608,6 +621,59 @@ def t_no_js_form(browser):
     return out
 
 
+def t_form_no_address(browser):
+    """Regression: without site.contact_email the form shows ui.form.no_address and never opens mailto:.
+
+    Builds a copy of the site in a temp directory (content/ is not modified) and
+    serves it on a free local port.
+    """
+    out = []
+    tmp = Path(tempfile.mkdtemp(prefix="e2e-noaddr-"))
+    server = None
+    try:
+        shutil.copy2(ROOT / "build.py", tmp / "build.py")
+        shutil.copytree(ROOT / "src", tmp / "src")
+        shutil.copytree(CONTENT, tmp / "content")
+        for l in LANGS:
+            f = tmp / "content" / f"{l}.json"
+            data = json.loads(f.read_text(encoding="utf-8"))
+            (data.get("site") or {}).pop("contact_email", None)
+            f.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        res = subprocess.run([sys.executable, "-I", str(tmp / "build.py")], capture_output=True, text=True, cwd=tmp)
+        if res.returncode != 0:
+            return [f"build without contact_email failed (exit {res.returncode}): {res.stderr.strip()[-300:]}"]
+        if "contact_email" not in res.stderr:
+            out.append("build without contact_email printed no warning about it")
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+        handler = functools.partial(QuietHandler, directory=str(tmp / "dist"))
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+
+        ctx = browser.new_context()
+        page = ctx.new_page()
+        for code in LANGS:
+            # Revised after E04 follow-up: without a recipient the form is not rendered at all
+            # (a no-JS submit would otherwise GET the page with the data in the URL).
+            page.goto(f"{base}/{code}/contact.html")
+            if page.locator("#contact-form").count() != 0:
+                out.append(f"{code}: contact form rendered although site.contact_email is missing")
+            if page.locator(".contact-links a").count() < 1:
+                out.append(f"{code}: contact links missing")
+            if "mailto:" in page.content() and "contact-form" in page.content():
+                out.append(f"{code}: mailto form action present without address")
+        ctx.close()
+    finally:
+        if server:
+            server.shutdown()
+            server.server_close()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
 def main():
     print(f"Browser checks against {BASE} (Chrome: {CHROME})", flush=True)
     with sync_playwright() as p:
@@ -633,6 +699,7 @@ def main():
             ("E13 Home: name, KBTU and programme visible in the first screen (AC-01)", t_first_screen),
             ("E14 text contrast >= 4.5:1 (3:1 large) in light and dark theme (NFR-03)", t_contrast),
             ("E15 without JS the contact form does not send empty required fields (FR-07, NFR-08)", t_no_js_form),
+            ("E16 no site.contact_email: no form rendered, contact links remain (regression)", t_form_no_address),
         ]
         for name, fn in tests:
             run(name, fn, browser)
