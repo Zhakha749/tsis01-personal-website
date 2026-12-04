@@ -1,0 +1,18 @@
+%% Use-case overview (Mermaid has no native use-case notation; drawn as a flowchart)
+flowchart LR
+    V(["Visitor<br/>(teacher, TA, employer, classmate)"])
+    O(["Owner<br/>(student)"])
+    subgraph System["Personal website"]
+        UC1(["Read profile & education"])
+        UC2(["Browse learning, activities, projects, plans"])
+        UC3(["Switch language kk/ru/en/uz"])
+        UC4(["Toggle light/dark theme"])
+        UC5(["Compose contact message"])
+        UC6(["Read privacy statement"])
+        UC7(["Edit content JSON & rebuild"])
+        UC8(["Run automated checks"])
+        UC9(["Deploy to InfinityFree"])
+    end
+    V --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6
+    O --- UC7 & UC8 & UC9
+    UC5 -. include .-> UC6

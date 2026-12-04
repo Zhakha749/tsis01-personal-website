@@ -1,0 +1,17 @@
+%% Sitemap — identical structure for kk, ru, en, uz
+flowchart TD
+    root["/ (root)<br/>language chooser + redirect"] --> kk["/kk/"]
+    root --> ru["/ru/"]
+    root --> en["/en/"]
+    root --> uz["/uz/"]
+    en --> home["index.html<br/>Home"]
+    home --> edu["education.html<br/>Education"]
+    home --> learn["learning.html<br/>Learning portfolio"]
+    home --> act["activities.html<br/>Activities & achievements"]
+    home --> proj["projects.html<br/>Projects"]
+    home --> plans["plans.html<br/>Future plans"]
+    home --> contact["contact.html<br/>Contact + #privacy"]
+    root -.-> nf["/404.html<br/>multilingual not found"]
+    kk -.same 7 pages.-> home
+    ru -.same 7 pages.-> home
+    uz -.same 7 pages.-> home

@@ -61,20 +61,60 @@
           "type": "facts",
           "heading": "At a glance",
           "items": [
-            { "title": "University", "text": "Kazakh-British Technical University (KBTU), Almaty" },
-            { "title": "Major", "text": "Information Systems, 3rd year" },
-            { "title": "Focus areas", "text": "Systems analysis, web development, educational technology" },
-            { "title": "Languages I speak", "text": "Uzbek, Kazakh, Russian, English" }
+            {
+              "title": "University",
+              "text": "Kazakh-British Technical University (KBTU), Almaty"
+            },
+            {
+              "title": "Major",
+              "text": "Information Systems, 3rd year"
+            },
+            {
+              "title": "Focus areas",
+              "text": "Systems analysis, web development, educational technology"
+            },
+            {
+              "title": "School",
+              "text": "School of Information Technology and Engineering"
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Explore the site",
           "items": [
-            { "title": "Education", "text": "My university, major and school.", "link": { "page": "education", "label": "Read about my education" } },
-            { "title": "Learning", "text": "Subjects I have studied and what I learned in them.", "link": { "page": "learning", "label": "See my learning portfolio" } },
-            { "title": "Projects", "text": "Team and personal projects with my exact role.", "link": { "page": "projects", "label": "View projects" } },
-            { "title": "Contact", "text": "Write to me without needing a phone number.", "link": { "page": "contact", "label": "Get in touch" } }
+            {
+              "title": "Education",
+              "text": "My university, major and school.",
+              "link": {
+                "page": "education",
+                "label": "Read about my education"
+              }
+            },
+            {
+              "title": "Learning",
+              "text": "Subjects I have studied and what I learned in them.",
+              "link": {
+                "page": "learning",
+                "label": "See my learning portfolio"
+              }
+            },
+            {
+              "title": "Projects",
+              "text": "Team and personal projects with my exact role.",
+              "link": {
+                "page": "projects",
+                "label": "View projects"
+              }
+            },
+            {
+              "title": "Contact",
+              "text": "Write to me without needing a phone number.",
+              "link": {
+                "page": "contact",
+                "label": "Get in touch"
+              }
+            }
           ]
         }
       ]
@@ -93,7 +133,11 @@
               "title": "Kazakh-British Technical University (KBTU)",
               "meta": "2024 – present · Almaty, Kazakhstan",
               "text": "Bachelor's programme in Information Systems at the School of Information Technology and Engineering. I am currently in my third year (expected graduation: 2028).",
-              "tags": ["Information Systems", "Bachelor's degree", "3rd year"]
+              "tags": [
+                "Information Systems",
+                "Bachelor's degree",
+                "3rd year"
+              ]
             },
             {
               "title": "TODO(owner): High school name",
@@ -119,19 +163,61 @@
           "type": "cards",
           "heading": "Current semester (Fall 2026)",
           "items": [
-            { "title": "Software Engineering", "text": "The full software life cycle: requirements, design and UML, implementation, testing and release. This website is my individual project for the course.", "tags": ["In progress"] },
-            { "title": "Web Programming", "text": "Server-side web development with PHP and databases; our team end-term project is a tour booking web application.", "tags": ["In progress"] },
-            { "title": "AI-Driven Software Engineering", "text": "Using AI coding assistants responsibly: prompting with context, reviewing generated code and verifying results.", "tags": ["In progress"] },
-            { "title": "Engineering Lab", "text": "A semester-long team project with weekly lab deliverables; I am responsible for systems analysis and requirements.", "tags": ["In progress"] }
+            {
+              "title": "Software Engineering",
+              "text": "The full software life cycle: requirements, design and UML, implementation, testing and release. This website is my individual project for the course.",
+              "tags": [
+                "In progress"
+              ]
+            },
+            {
+              "title": "Web Programming",
+              "text": "Server-side web development with PHP and databases; our team end-term project is a tour booking web application.",
+              "tags": [
+                "In progress"
+              ]
+            },
+            {
+              "title": "AI-Driven Software Engineering",
+              "text": "Using AI coding assistants responsibly: prompting with context, reviewing generated code and verifying results.",
+              "tags": [
+                "In progress"
+              ]
+            },
+            {
+              "title": "Engineering Lab",
+              "text": "A semester-long team project with weekly lab deliverables; I am responsible for systems analysis and requirements.",
+              "tags": [
+                "In progress"
+              ]
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Completed subjects",
           "items": [
-            { "title": "TODO(owner): Completed subject 1", "text": "TODO(owner): what the course covered and what you learned.", "tags": ["Completed"] },
-            { "title": "TODO(owner): Completed subject 2", "text": "TODO(owner): what the course covered and what you learned.", "tags": ["Completed"] },
-            { "title": "TODO(owner): Completed subject 3", "text": "TODO(owner): what the course covered and what you learned.", "tags": ["Completed"] }
+            {
+              "title": "TODO(owner): Completed subject 1",
+              "text": "TODO(owner): what the course covered and what you learned.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "TODO(owner): Completed subject 2",
+              "text": "TODO(owner): what the course covered and what you learned.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "TODO(owner): Completed subject 3",
+              "text": "TODO(owner): what the course covered and what you learned.",
+              "tags": [
+                "Completed"
+              ]
+            }
           ]
         }
       ]
@@ -146,24 +232,53 @@
           "type": "cards",
           "heading": "Extracurricular activities",
           "items": [
-            { "title": "Leading the «Focus» team", "text": "I founded and lead a small team that helps clients move their work online by building websites and mobile apps. The team includes a programmer, SMM specialists and marketers.", "tags": ["Leadership", "Entrepreneurship"] },
-            { "title": "Founding BilimBase", "text": "I started BilimBase, an online learning platform for students, teachers and managers, and I coordinate its development and releases.", "tags": ["EdTech", "Product"] }
+            {
+              "title": "Leading the «Focus» team",
+              "text": "I founded and lead a small team that helps clients move their work online by building websites and mobile apps. The team includes a programmer, SMM specialists and marketers.",
+              "tags": [
+                "Leadership",
+                "Entrepreneurship"
+              ]
+            },
+            {
+              "title": "Founding BilimBase",
+              "text": "I started BilimBase, an online learning platform for students, teachers and managers, and I coordinate its development and releases.",
+              "tags": [
+                "EdTech",
+                "Product"
+              ]
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Achievements",
           "items": [
-            { "title": "Copyright application for BilimBase", "text": "Prepared and submitted an application to register BilimBase as a computer program with Kazpatent (National Institute of Intellectual Property of Kazakhstan). Status: in progress.", "tags": ["2026"] },
-            { "title": "TODO(owner): Achievement", "text": "TODO(owner): olympiad, certificate, competition or award — only if true and you are comfortable publishing it." }
+            {
+              "title": "Copyright application for BilimBase",
+              "text": "Preparing an application to register BilimBase as a computer program with Kazpatent (National Institute of Intellectual Property of Kazakhstan). Status: in progress.",
+              "tags": [
+                "2026"
+              ]
+            },
+            {
+              "title": "TODO(owner): Achievement",
+              "text": "TODO(owner): olympiad, certificate, competition or award — only if true and you are comfortable publishing it."
+            }
           ]
         },
         {
           "type": "cards",
           "heading": "Hobbies",
           "items": [
-            { "title": "TODO(owner): Hobby 1", "text": "TODO(owner): one sentence." },
-            { "title": "TODO(owner): Hobby 2", "text": "TODO(owner): one sentence." }
+            {
+              "title": "TODO(owner): Hobby 1",
+              "text": "TODO(owner): one sentence."
+            },
+            {
+              "title": "TODO(owner): Hobby 2",
+              "text": "TODO(owner): one sentence."
+            }
           ]
         }
       ]
@@ -182,26 +297,48 @@
               "title": "BilimBase — online learning platform",
               "meta": "Role: founder and product owner · Status: live, in development",
               "text": "A web platform where students, teachers and managers work with courses and communicate through built-in user-to-user chat. I define the features, coordinate a small team and deploy releases to the production server.",
-              "tags": ["Web platform", "EdTech", "Deployment"],
-              "link": { "href": "https://learnm.online", "label": "Visit learnm.online" }
+              "tags": [
+                "Web platform",
+                "EdTech",
+                "Deployment"
+              ],
+              "link": {
+                "href": "https://learnm.online",
+                "label": "Visit learnm.online"
+              }
             },
             {
               "title": "Cinema Ticketing System",
               "meta": "Role: systems analysis and requirements · Team of 5 · Engineering Lab, 2026",
-              "text": "A ticket booking system for a cinema with seat selection and family and group bundle discounts. I wrote the requirements, designed the initial database tables, built the admin panel front end and prepared test data together with my teammates.",
-              "tags": ["Requirements", "Database design", "Admin panel"]
+              "text": "A ticket booking system for a cinema, including family and group bundle discounts. I wrote the requirements, designed the initial database tables, built the admin panel front end and prepared test data together with my teammates.",
+              "tags": [
+                "Requirements",
+                "Database design",
+                "Admin panel"
+              ]
             },
             {
               "title": "Yandex Travel (Yan_Travel) — tour booking site",
               "meta": "Role: database, back end, security and JSON API · Team project · Web Programming, 2026",
               "text": "A tour search and booking web application built with PHP and SQLite. My part covers the database schema, server-side logic, input validation and security, and the JSON API used by the front end.",
-              "tags": ["PHP", "SQLite", "REST/JSON", "Security"]
+              "tags": [
+                "PHP",
+                "SQLite",
+                "REST/JSON",
+                "Security"
+              ]
             },
             {
               "title": "This personal website",
               "meta": "Role: sole author · Software Engineering TSIS #01, 2026",
               "text": "A multilingual static website generated from JSON content with a small Python build script, vibe-coded with an AI assistant and then reviewed, tested and deployed on InfinityFree.",
-              "tags": ["HTML", "CSS", "JavaScript", "Python", "i18n"]
+              "tags": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Python",
+                "i18n"
+              ]
             }
           ]
         }
@@ -217,10 +354,26 @@
           "type": "timeline",
           "heading": "Next steps",
           "items": [
-            { "title": "Exchange semester", "meta": "Spring 2027 · planned", "text": "I am preparing for one semester of academic mobility at a partner university abroad, choosing courses that match my Information Systems programme." },
-            { "title": "Mobile development", "meta": "2027", "text": "Learn cross-platform mobile development with Flutter and apply it in real client projects of the «Focus» team." },
-            { "title": "Grow BilimBase", "meta": "Ongoing", "text": "Keep improving BilimBase with feedback from real teachers and students and turn it into a sustainable product." },
-            { "title": "Graduate from KBTU", "meta": "2028", "text": "Complete my Bachelor's degree in Information Systems with a strong portfolio of shipped projects." }
+            {
+              "title": "Exchange semester",
+              "meta": "Spring 2027 · planned",
+              "text": "I am preparing for one semester of academic mobility at a partner university abroad, choosing courses that match my Information Systems programme."
+            },
+            {
+              "title": "Mobile development",
+              "meta": "2027",
+              "text": "Learn cross-platform mobile development with Flutter and apply it in real client projects of the «Focus» team."
+            },
+            {
+              "title": "Grow BilimBase",
+              "meta": "Ongoing",
+              "text": "Keep improving BilimBase with feedback from real teachers and students and turn it into a sustainable product."
+            },
+            {
+              "title": "Graduate from KBTU",
+              "meta": "2028",
+              "text": "Complete my Bachelor's degree in Information Systems with a strong portfolio of shipped projects."
+            }
           ]
         }
       ]
@@ -235,8 +388,22 @@
           "type": "links",
           "heading": "Professional links",
           "items": [
-            { "title": "University e-mail", "text": "z_shakarbekov@kbtu.kz", "link": { "href": "mailto:z_shakarbekov@kbtu.kz", "label": "z_shakarbekov@kbtu.kz" } },
-            { "title": "GitHub", "text": "github.com/Zhakha749", "link": { "href": "https://github.com/Zhakha749", "label": "github.com/Zhakha749" } }
+            {
+              "title": "University e-mail",
+              "text": "z_shakarbekov@kbtu.kz",
+              "link": {
+                "href": "mailto:z_shakarbekov@kbtu.kz",
+                "label": "z_shakarbekov@kbtu.kz"
+              }
+            },
+            {
+              "title": "GitHub",
+              "text": "github.com/Zhakha749",
+              "link": {
+                "href": "https://github.com/Zhakha749",
+                "label": "github.com/Zhakha749"
+              }
+            }
           ]
         },
         {

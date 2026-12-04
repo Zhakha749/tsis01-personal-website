@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Low-fidelity wireframes</title>
+<style>
+body{font:14px/1.3 "DejaVu Sans",Arial,sans-serif;margin:0;padding:24px;background:#fff;color:#222}
+h2{margin:0 0 8px;font-size:16px}
+.row{display:flex;gap:40px;align-items:flex-start}
+.frame{border:2px solid #333;background:#fafafa;position:relative}
+.desk{width:880px}.mob{width:300px}
+.b{border:1.5px dashed #666;background:#e9e9e9;margin:8px;padding:6px;font-size:12px;color:#333}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin:0;border:0;border-bottom:2px solid #333;background:#ddd;padding:10px}
+.flex{display:flex;gap:8px}.flex>.b{flex:1;margin:0}
+.p{margin:8px}.lines div{height:7px;background:#bbb;margin:5px 0;border-radius:2px}
+.cap{font-size:11px;color:#555;margin-top:4px}
+.circle{width:70px;height:70px;border-radius:50%;border:1.5px dashed #666;background:#e9e9e9;display:flex;align-items:center;justify-content:center;font-size:11px}
+</style></head><body>
+<div class="row">
+<div>
+<h2>Desktop (≥ 1024 px) — Home</h2>
+<div class="frame desk">
+ <div class="hdr"><b>[ZS] Name</b><span>Home · Education · Learning · Activities · Projects · Plans · Contact</span><span>[KK|RU|EN|UZ] [◐]</span></div>
+ <div class="p flex" style="align-items:center"><div class="circle">monogram</div><div class="b" style="flex:4"><b>H1: Hi, I'm …</b><div class="lines"><div style="width:90%"></div><div style="width:70%"></div></div></div></div>
+ <div class="p"><b>At a glance</b></div>
+ <div class="p flex"><div class="b">University</div><div class="b">Major</div><div class="b">Focus areas</div><div class="b">School</div></div>
+ <div class="p"><b>Explore the site</b></div>
+ <div class="p flex"><div class="b" style="height:70px">Card: Education →</div><div class="b">Card: Learning →</div><div class="b">Card: Projects →</div><div class="b">Card: Contact →</div></div>
+ <div class="b" style="margin:12px 0 0;border-style:solid">Footer: note · privacy link · last updated · back to top</div>
+</div>
+<div class="cap">Header: logo left, full navigation centre, language switcher + theme toggle right. Content max-width ≈ 1100 px.</div>
+<h2 style="margin-top:22px">Desktop — Contact</h2>
+<div class="frame desk">
+ <div class="hdr"><b>[ZS] Name</b><span>… navigation (Contact = current) …</span><span>[KK|RU|EN|UZ] [◐]</span></div>
+ <div class="p b"><b>H1: Contact</b> + lead</div>
+ <div class="p flex"><div class="b">E-mail link</div><div class="b">GitHub link</div></div>
+ <div class="p flex"><div class="b" style="height:150px">Form: Name / E-mail / Subject / Message (labels above fields, error text under each) · [Send]</div><div class="b">Hint: opens your mail app; nothing stored</div></div>
+ <div class="p b">Privacy statement (#privacy)</div>
+</div>
+</div>
+<div>
+<h2>Mobile (≤ 640 px) — Home</h2>
+<div class="frame mob">
+ <div class="hdr"><b>[ZS]</b><span>[KK RU EN UZ]</span><span>[◐] [☰]</span></div>
+ <div class="p b"><b>H1</b><div class="lines"><div></div><div style="width:60%"></div></div></div>
+ <div class="b">Fact</div><div class="b">Fact</div><div class="b">Fact</div>
+ <div class="b" style="height:50px">Card →</div><div class="b" style="height:50px">Card →</div>
+ <div class="b" style="border-style:solid">Footer</div>
+</div>
+<div class="cap">Single column; cards stack; tap targets ≥ 44 px.</div>
+<h2 style="margin-top:22px">Mobile — menu open</h2>
+<div class="frame mob">
+ <div class="hdr"><b>[ZS]</b><span>[KK RU EN UZ]</span><span>[◐] [✕]</span></div>
+ <div class="b">Home</div><div class="b">Education</div><div class="b">Learning</div><div class="b">Activities</div><div class="b">Projects</div><div class="b">Plans</div><div class="b"><b>Contact (current)</b></div>
+</div>
+<div class="cap">Menu button has aria-expanded; language links stay visible in the header.</div>
+</div>
+</div>
+</body></html>

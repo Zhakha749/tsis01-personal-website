@@ -1,0 +1,25 @@
+%% Component diagram — build-time and run-time components
+flowchart LR
+    subgraph Repo["Git repository (GitHub)"]
+        C1["content/kk.json<br/>content/ru.json<br/>content/en.json<br/>content/uz.json"]
+        T["src/templates.py<br/>layout + section renderers"]
+        ST["src/static/<br/>style.css · main.js · monogram.svg · .htaccess"]
+        BLD["build.py<br/>static site generator"]
+        TST["tests/check_site.py<br/>automated checks"]
+    end
+    C1 --> BLD
+    T --> BLD
+    ST --> BLD
+    BLD --> D["dist/<br/>28 pages + root + 404 + assets"]
+    TST -. verifies .-> D
+    D -- "File Manager / FTP upload" --> H
+    subgraph H["InfinityFree hosting (Apache, HTTPS)"]
+        HT["htdocs/<br/>.htaccess: HTTPS redirect,<br/>CSP & security headers, 404"]
+    end
+    H -- "HTML/CSS/JS over HTTPS" --> BR
+    subgraph BR["Visitor's browser"]
+        JS["main.js: menu, theme,<br/>language memory, form validation"]
+        LS[("localStorage<br/>lang, theme")]
+        JS --- LS
+    end
+    JS -- "mailto:" --> MAIL["Visitor's mail app"]

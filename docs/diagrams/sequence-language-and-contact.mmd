@@ -1,0 +1,41 @@
+%% Sequence diagram — language switching (FR-08) and contact form (FR-07)
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant JS as main.js
+    participant LS as localStorage
+    participant S as InfinityFree (Apache)
+    participant M as Visitor's mail app
+
+    V->>B: Open https://<subdomain>/
+    B->>S: GET /index.html
+    S-->>B: Root language chooser + main.js
+    B->>JS: run()
+    JS->>LS: getItem("lang")
+    alt saved language exists
+        LS-->>JS: "ru"
+    else no saved language
+        JS->>B: read navigator.languages
+        B-->>JS: ["kk-KZ", "ru"] (fallback "kk")
+    end
+    JS->>B: location.replace("/ru/index.html")
+    B->>S: GET /ru/index.html
+    S-->>B: Russian page (lang="ru", hreflang links)
+
+    V->>B: Click "Қазақша" in the language switcher
+    B->>JS: click handler
+    JS->>LS: setItem("lang", "kk")
+    B->>S: GET /kk/index.html (same page, other language)
+    S-->>B: Kazakh page
+
+    V->>B: Fill the contact form and press Send
+    B->>JS: submit event (preventDefault)
+    JS->>JS: validate fields (required, length, e-mail pattern)
+    alt invalid input
+        JS-->>B: show localized errors, focus first invalid field
+    else valid input
+        JS->>JS: build mailto: URL (encodeURIComponent)
+        JS->>M: window.location = mailto:...
+        M-->>V: Prefilled e-mail (visitor decides to send)
+    end
