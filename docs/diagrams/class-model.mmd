@@ -1,0 +1,86 @@
+%% Class diagram — content model and code modules (modules shown as <<module>> classes)
+classDiagram
+    direction LR
+    class LanguageContent {
+        +lang: Lang
+        +ui: UiStrings
+        +pages: Map~slug, Page~
+    }
+    class Lang {
+        +code: "kk|ru|en|uz"
+        +name: string
+        +dir: "ltr"
+    }
+    class UiStrings {
+        +site_name, skip_link, nav_label
+        +nav: Map~slug, label~
+        +form: FormMessages
+        +not_found: NotFoundText
+    }
+    class Page {
+        +title: string
+        +description: string
+        +heading: string
+        +lead: string
+        +sections: Section[]
+    }
+    class Section {
+        +type: facts|cards|timeline|projects|links|text|form
+        +heading: string
+        +id: string?
+        +text: string?
+        +items: Item[]
+    }
+    class Item {
+        +title: string
+        +meta: string?
+        +text: string
+        +tags: string[]
+        +link: Link?
+    }
+    class Link {
+        +page: slug?
+        +href: url?
+        +label: string
+    }
+    LanguageContent *-- Lang
+    LanguageContent *-- UiStrings
+    LanguageContent *-- "7" Page
+    Page *-- "*" Section
+    Section *-- "*" Item
+    Item o-- "0..1" Link
+
+    class build_py {
+        <<module>>
+        +LANGUAGE_ORDER
+        +PLACEHOLDER_MARK = "TODO(owner)"
+        +load_contents() list
+        +strip_placeholders(content) dict
+        +key_paths(obj) set
+        +copy_static()
+        +build()
+    }
+    class templates_py {
+        <<module>>
+        +PAGES: 7 slugs
+        +esc(value) str
+        +render_page(content, page, languages, alternates, ctx) str
+        +render_root(contents, default, alternates) str
+        +render_404(contents, default) str
+        +render_section(section, i, ui, ctx) str
+        +render_head() / render_nav() / render_lang_switcher() / render_footer()
+        +SECTION_RENDERERS: type → function
+    }
+    class main_js {
+        <<module>>
+        +storageGet(key) / storageSet(key, value)
+        +initTheme()
+        +initLanguageLinks()
+        +initMenu()
+        +initForm()
+        +rootRedirect block (runs first on /index.html)
+    }
+    build_py ..> LanguageContent : loads & validates
+    build_py ..> templates_py : calls
+    templates_py ..> LanguageContent : renders
+    main_js ..> templates_py : enhances generated HTML (data-* hooks)
