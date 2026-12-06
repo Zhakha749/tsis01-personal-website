@@ -643,6 +643,27 @@ def t_palette_parity():
     a, b = props(m1.group(1)), props(m2.group(1))
     return [f"{k}: {a.get(k)!r} vs {b.get(k)!r}" for k in sorted(set(a) | set(b)) if a.get(k, "").strip() != b.get(k, "").strip()]
 
+
+@test("T23 photos: no EXIF/XMP/GPS metadata, <= 60 KB each, non-empty alt text (privacy, NFR-04/NFR-06)")
+def t_photos():
+    import re as _re
+    probs = []
+    photos = sorted((DIST / "assets" / "img" / "photos").glob("*"))
+    for ph in photos:
+        data = ph.read_bytes()
+        for marker in (b"Exif", b"EXIF", b"XMP ", b"<x:xmpmeta", b"GPS"):
+            if marker in data:
+                probs.append(f"{ph.name}: contains metadata marker {marker!r}")
+        if len(data) > 60 * 1024:
+            probs.append(f"{ph.name}: {len(data)} bytes > 60 KB")
+    for page in DIST.rglob("*.html"):
+        for m in _re.finditer(r'<img[^>]*class="item__img"[^>]*>', page.read_text(encoding="utf-8")):
+            if _re.search(r'alt=""', m.group(0)) or "alt=" not in m.group(0):
+                probs.append(f"{page.relative_to(DIST)}: photo without alt text")
+    if not photos:
+        probs.append("no photos found in assets/img/photos")
+    return probs
+
 def main():
     if not DIST.is_dir():
         print(f"FAIL  dist/ not found at {DIST} (run python3 build.py first)")

@@ -11,7 +11,7 @@ Owner: Zhakhongir Shakarbekov · KBTU · Information Systems · Version 1.1 (aft
 | User goals | Find out quickly who the owner is; read about education and skills in their own language; see real projects and the owner's role; contact the owner without a phone number being exposed. |
 | In scope | 7 public pages × 4 languages (Kazakh, Russian, English + Uzbek as native-language option), responsive layout, language switcher on every page, light/dark theme, client-side validated contact form, custom 404, HTTPS on InfinityFree. |
 | Constraints | Free InfinityFree hosting and free subdomain only (no purchases); free AI tokens only; individual work; deadline 06 Dec 2026 23:59; static hosting (no paid email/SMTP); no personal identifiers published. |
-| Exclusions | Authentication and private areas (not implemented, so no cosmetic login page); blog/CMS; analytics, cookies and trackers; server-side storage of messages; personal photographs; grades and documents. |
+| Exclusions | Authentication and private areas (not implemented, so no cosmetic login page); blog/CMS; analytics, cookies and trackers; server-side storage of messages; photographs of people without consent; grades and documents. |
 
 ## 2. Risks
 

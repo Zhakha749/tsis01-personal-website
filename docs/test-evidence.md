@@ -6,7 +6,7 @@
 * Date: 4 December 2026.
 
 **Test suites:**
-* `tests/check_site.py`: 22 static checks (T01–T22).
+* `tests/check_site.py`: 23 static checks (T01–T23).
 * `tests/e2e_browser.py`: 16 browser checks (E01–E16).
 * Manual and deployed-site tests: M01–M03 and D01–D04.
 
@@ -14,7 +14,7 @@ Raw outputs are in `docs/test-runs/`.
 
 ## 1. Traceability: acceptance criteria → tests → result
 
-| AC | Criterion (short) | Requirement | Tests | Result (run 4, local) |
+| AC | Criterion (short) | Requirement | Tests | Result (run 5, local) |
 |---|---|---|---|---|
 | AC-01 | Name, KBTU and programme in the first screen; one `h1` | FR-01 | E13, T06 | ✅ Pass |
 | AC-02 | Language switch keeps the page; `lang="kk"`; Kazakh navigation | FR-08, FR-10 | E01, T03, T19 | ✅ Pass |
@@ -37,7 +37,7 @@ Other requirements covered by tests:
 * NFR-07: T15, T16 and the `--release` gate.
 * NFR-08: E12, E15, and the cross-browser check M02.
 
-## 2. Executed tests (minimum 12 required; 38 automated tests plus manual tests)
+## 2. Executed tests (minimum 12 required; 39 automated tests plus manual tests)
 
 | ID | Area | Test | How | Result |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@ Other requirements covered by tests:
 | T17 / T18 | Performance | Heaviest page about 30 KB (limit 150 KB); no external requests | Static | ✅ |
 | T21 | Security configuration | `.htaccess`: HTTPS redirect, 404, security headers | Static | ✅ |
 | T22 | Maintainability | Dark palette blocks are identical | Static (mutation-tested) | ✅ |
+| T23 | Privacy / performance | Photos contain no EXIF/XMP/GPS metadata, ≤ 60 KB each, non-empty alt text | Static | ✅ |
 | M01 | **Manual user test** | Another person completes 4 tasks on a phone (see §4) | Observation | ⏳ Owner to run |
 | M02 | Browser compatibility | Firefox and Edge/Safari on a phone: navigation, switcher, form | Manual | ⏳ Owner to run |
 | M03 | Translation review | Owner reads all Kazakh, Russian and Uzbek pages | Manual | ⏳ Owner (AI review E07 done) |

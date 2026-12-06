@@ -148,7 +148,13 @@
               "tags": [
                 "«Altyn belgi»",
                 "2024"
-              ]
+              ],
+              "image": {
+                "file": "graduation-2024.webp",
+                "alt": "Jahongir 2024-yilgi maktab bitiruvida «Altyn belgi» lentasi va nishoni bilan",
+                "width": 675,
+                "height": 720
+              }
             }
           ]
         },
@@ -356,7 +362,13 @@
               "tags": [
                 "BilimBase",
                 "2026"
-              ]
+              ],
+              "image": {
+                "file": "atu-bilimbase-defence.webp",
+                "alt": "BilimBase jamoasi loyiha himoyasidan so‘ng Olmaota texnologik universiteti rahbariyati bilan",
+                "width": 720,
+                "height": 695
+              }
             },
             {
               "title": "KBTUdagi startaplar xiyobonida BilimBase",
@@ -364,7 +376,13 @@
               "tags": [
                 "BilimBase",
                 "2026"
-              ]
+              ],
+              "image": {
+                "file": "kbtu-startup-alley.webp",
+                "alt": "Jahongir startaplar xiyobonida KBTU rektori bilan",
+                "width": 532,
+                "height": 720
+              }
             },
             {
               "title": "BilimBase uchun mualliflik huquqini ro‘yxatdan o‘tkazish arizasi",
@@ -413,6 +431,12 @@
               "link": {
                 "href": "https://learnm.online",
                 "label": "learnm.online saytiga o‘tish"
+              },
+              "image": {
+                "file": "bilimbase-team-atu-kbtu.webp",
+                "alt": "BilimBase jamoasi Olmaota texnologik universiteti va KBTU startap-inkubatori bayroqlari bilan",
+                "width": 720,
+                "height": 405
               }
             },
             {

@@ -11,11 +11,11 @@
 | CI-05 | Link to `learnm.online` | Projects | ✔ | ✔ | ✔ | ✔ | Owner's own public project | Owner |
 | CI-06 | Link to `github.com/Zhakha749` | Contact | ✔ | ✔ | ✔ | ✔ | Owner's own public profile | Owner |
 | CI-07 | University e-mail `z_shakarbekov@kbtu.kz` | Contact | ✔ | ✔ | ✔ | ✔ | Owner | Owner |
-| CI-08 | Photographs | none | – | – | – | – | Not used, by decision D-05 | – |
+| CI-08 | 4 photographs: school graduation (2024), BilimBase defence at ATU, team with ATU and KBTU Startup Incubator flags, KBTU Startup Alley with the rector | Education, Activities, Projects | alt ✔ | alt ✔ | alt ✔ | alt ✔ | Owner's own photos; consent of the people shown was obtained by the owner when the photos were taken. Metadata (EXIF/GPS) stripped, resized to ≤ 720 px WebP | © Owner |
 | CI-09 | Certificates or documents | none | – | – | – | – | Not published (brief forbids documents) | – |
 | CI-10 | Fonts, CSS frameworks, scripts from third parties | none | – | – | – | – | System font stack only, decision D-02 | – |
 
-No third-party photographs, icons, certificates or other external media are used, so nothing needs separate attribution.
+No third-party photographs, icons, certificates or other external media are used, so nothing needs separate attribution. The owner's gym photo was **not** used: strangers in the background and copyrighted posters on the wall are not covered by any consent.
 
 ## 2. Classification of personal details
 
@@ -37,17 +37,18 @@ No third-party photographs, icons, certificates or other external media are used
 | Shortlist of exchange universities | **Private** | Undecided plan. The site only says "a partner university abroad" |
 | Business details of early-stage ventures (suppliers, pricing, legal entity) | **Omitted** | Commercially confidential |
 | Kazpatent application details (numbers, documents) | **Omitted** | Only the fact that an application is being prepared is shown |
-| Personal photographs (the owner provided graduation, gym and event photos) | **Omitted** | Decision D-05 kept: the event photos show teammates, university officials and the KBTU rector, whose consent was not obtained; solo photos are not needed to meet any requirement. The events are described in text only |
+| Personal and event photographs (graduation, ATU defence, team with flags, KBTU rector) | **Public** (4 photos) | Revised on 6 Dec (D-05b): the owner confirmed that everyone shown agreed to be photographed for these images. Names of other people are not published; metadata stripped (test T23) |
+| Gym photo | **Omitted** | Background strangers and wall posters are not covered by consent |
 | Names of teammates and team members | **Omitted** | Permission not requested. Work is credited to "the team" |
 | Repository of the team cinema project (owned by a teammate) | **Omitted** (link) | It is not the owner's account, and permission to link was not obtained |
 
-**Permission about other people.** The site does not publish any names, photographs or details of other people, so no third-party permission was needed. If teammates are named in the future, written consent will be obtained first (for example, a message in the team chat saved as evidence).
+**Permission about other people.** The site does not publish names of other people. Four photos show other people (teammates, ATU leadership, the KBTU rector); the owner states that their consent was obtained when the photos were taken. Captions describe roles only, never names. If anyone withdraws consent, the photo is removed by deleting one `image` entry in the JSON and rebuilding.
 
 ## 3. Privacy and ethical risk assessment
 
 | Risk | What could go wrong | Controls in this project | Residual risk |
 |---|---|---|---|
-| **Oversharing** | Phone, ID, address or private plans published; metadata leaks through photos (EXIF) | Classification table above; no photos at all; automated privacy scan in `tests/check_site.py` (phone pattern, student-ID pattern, address keywords); privacy statement on the Contact page | Low |
+| **Oversharing** | Phone, ID, address or private plans published; metadata leaks through photos (EXIF/GPS) | Classification table above; photos re-encoded from pixels only (no EXIF/GPS) and checked by T23; automated privacy scan in `tests/check_site.py` (phone pattern, student-ID pattern, address keywords); privacy statement on the Contact page | Low |
 | **Copyright** | Copied text, images, fonts or templates from other sites (including the reference sites) | All text written for this site; no third-party media or fonts; design only *inspired* by the structure of the reference sites, no code copied; code licensed MIT, content all rights reserved; licences listed in README | Low |
 | **False claims** | AI exaggerates achievements or invents courses, awards or job titles | Agents were instructed never to invent facts (`AGENTS.md`); unknown facts are marked `TODO(owner)` and are *not* rendered; statuses are worded honestly ("in progress", "planned", "preparing an application"); team work credited to the team; owner reviews every sentence before release | Medium → Low after owner review |
 | **Bias in generated text** | AI-generated wording that is gendered, culturally stereotyped, overly promotional, or that ranks languages or nationalities | Neutral, factual first-person tone; all four languages given equal structure and placement; the language order puts the state language first; translations checked by a separate review (E07) for meaning drift and tone | Low |

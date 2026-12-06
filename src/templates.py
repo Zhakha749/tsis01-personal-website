@@ -104,7 +104,15 @@ def render_facts(section, ui, ctx):
 
 def render_item(item, ui, *, cls, article=False):
     """One list item with title, optional meta, text, tags and link (shared by cards/timeline/projects)."""
-    parts = [f'<h3>{esc(item.get("title"))}</h3>']
+    parts = []
+    img = item.get("image")
+    if img:
+        # Photos are pre-processed (metadata stripped, WebP, <= 720 px); width/height prevent layout shift.
+        parts.append(
+            f'<img class="item__img" src="/assets/img/photos/{esc(img["file"])}" alt="{esc(img["alt"])}" '
+            f'width="{int(img["width"])}" height="{int(img["height"])}" loading="lazy" decoding="async">'
+        )
+    parts.append(f'<h3>{esc(item.get("title"))}</h3>')
     if item.get("meta"):
         parts.append(f'<p class="meta">{esc(item["meta"])}</p>')
     if item.get("text"):

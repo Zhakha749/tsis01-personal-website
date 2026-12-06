@@ -148,7 +148,13 @@
               "tags": [
                 "«Алтын белгі»",
                 "2024"
-              ]
+              ],
+              "image": {
+                "file": "graduation-2024.webp",
+                "alt": "Жахонгир на школьном выпускном в 2024 году с лентой и знаком «Алтын белгі»",
+                "width": 675,
+                "height": 720
+              }
             }
           ]
         },
@@ -356,7 +362,13 @@
               "tags": [
                 "BilimBase",
                 "2026"
-              ]
+              ],
+              "image": {
+                "file": "atu-bilimbase-defence.webp",
+                "alt": "Команда BilimBase с руководством Алматинского технологического университета после защиты проекта",
+                "width": 720,
+                "height": 695
+              }
             },
             {
               "title": "BilimBase на аллее стартапов в КБТУ",
@@ -364,7 +376,13 @@
               "tags": [
                 "BilimBase",
                 "2026"
-              ]
+              ],
+              "image": {
+                "file": "kbtu-startup-alley.webp",
+                "alt": "Жахонгир с ректором КБТУ на аллее стартапов",
+                "width": 532,
+                "height": 720
+              }
             },
             {
               "title": "Заявка на регистрацию авторского права на BilimBase",
@@ -413,6 +431,12 @@
               "link": {
                 "href": "https://learnm.online",
                 "label": "Перейти на learnm.online"
+              },
+              "image": {
+                "file": "bilimbase-team-atu-kbtu.webp",
+                "alt": "Команда BilimBase с флагами Алматинского технологического университета и стартап-инкубатора КБТУ",
+                "width": 720,
+                "height": 405
               }
             },
             {

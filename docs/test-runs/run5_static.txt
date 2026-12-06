@@ -1,0 +1,27 @@
+Static checks over /home/claude/tsis01/repo/dist (30 HTML files)
+PASS  T01 expected files exist (28 pages + index.html + 404.html + assets + .htaccess)
+PASS  T02 every page starts with <!DOCTYPE html>
+PASS  T03 <html lang> matches folder (root/404 = default 'kk')
+PASS  T04 <meta charset="utf-8"> and viewport meta present in <head>
+PASS  T05 non-empty localized <title> and meta description (AC-12)
+PASS  T06 exactly one <h1> per page (AC-01, NFR-03)
+PASS  T07 skip link is the first focusable element and targets an existing id (AC-08)
+PASS  T08 hreflang alternates for kk, ru, en, uz + x-default (AC-12; 404 exempt: noindex)
+PASS  T09 all internal href/src targets (and #fragments) exist
+PASS  T10 external links use rel="noopener noreferrer" (AC-05)
+PASS  T11 every <img> has an alt attribute (AC-08)
+PASS  T12 CSP-safe markup: no inline <script>/<style>, style=, on*= attributes
+PASS  T13 no 'TODO' / 'lorem' text in built output
+PASS  T14 privacy scan: no phone numbers, student-ID pattern or address+digits (AC-09)
+PASS  T15 content key parity across content/*.json (kk = reference)
+PASS  T16 release gate: no TODO(owner) left in content/*.json
+PASS  T17 page weight < 150 KB per page incl. its CSS/JS/SVG (NFR-06)
+        (heaviest page: kk/activities.html = 88061 bytes)
+PASS  T18 no external requests: href/src of resources are same-origin (NFR-06)
+PASS  T19 language pages: nav has 7 links, marks current page, nav labels localized (AC-02, FR-09)
+PASS  T20 404 page links to the Home page of every language (AC-10)
+PASS  T21 .htaccess: HTTPS redirect, ErrorDocument 404, CSP/nosniff/Referrer/X-Frame headers (NFR-05, AC-11 config part)
+PASS  T22 dark palette: prefers-color-scheme block equals [data-theme=dark] block (review R-16 mitigation)
+PASS  T23 photos: no EXIF/XMP/GPS metadata, <= 60 KB each, non-empty alt text (privacy, NFR-04/NFR-06)
+
+Summary: 23 passed, 0 failed, 23 total

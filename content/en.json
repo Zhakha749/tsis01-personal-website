@@ -148,7 +148,13 @@
               "tags": [
                 "«Altyn Belgi»",
                 "2024"
-              ]
+              ],
+              "image": {
+                "file": "graduation-2024.webp",
+                "alt": "Zhakhongir at his school graduation in 2024, wearing the «Altyn Belgi» sash and medal",
+                "width": 675,
+                "height": 720
+              }
             }
           ]
         },
@@ -356,7 +362,13 @@
               "tags": [
                 "BilimBase",
                 "2026"
-              ]
+              ],
+              "image": {
+                "file": "atu-bilimbase-defence.webp",
+                "alt": "The BilimBase team with the leadership of Almaty Technological University after the project defence",
+                "width": 720,
+                "height": 695
+              }
             },
             {
               "title": "BilimBase at the KBTU Startup Alley",
@@ -364,7 +376,13 @@
               "tags": [
                 "BilimBase",
                 "2026"
-              ]
+              ],
+              "image": {
+                "file": "kbtu-startup-alley.webp",
+                "alt": "Zhakhongir with the KBTU rector at the Startup Alley event",
+                "width": 532,
+                "height": 720
+              }
             },
             {
               "title": "Copyright application for BilimBase",
@@ -413,6 +431,12 @@
               "link": {
                 "href": "https://learnm.online",
                 "label": "Visit learnm.online"
+              },
+              "image": {
+                "file": "bilimbase-team-atu-kbtu.webp",
+                "alt": "The BilimBase team holding the flags of Almaty Technological University and the KBTU Startup Incubator",
+                "width": 720,
+                "height": 405
               }
             },
             {
