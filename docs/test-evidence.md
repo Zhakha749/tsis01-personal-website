@@ -84,6 +84,7 @@ Other requirements covered by tests:
 | DEF-07 | My manual verification | With no recipient, the status said "Your e-mail app should open now" | `ui.form.no_address`; form hidden; E16 regression test | Fixed (exchange E04) |
 | DEF-08 | Review R-06 | Input borders at 1.41:1 contrast | `--input-border` at 4.7:1 | Fixed |
 | DEF-09 | My visual check | 404 `h1` too large after R-10 | Smaller `clamp()` size | Fixed |
+| DEF-10 | Run 5a (`run5a_browser_with_csp_flaky.txt`) | E15 timed out once (`Page.click` 30 s) right after the local server was restarted; two immediate reruns passed 16/16. Test-environment flake, not a product defect | Wait for the server before running the suite (documented in README); keep watching E15 | Monitored |
 
 ## 4. Manual user test protocol (M01), to be done by the owner with one other person
 

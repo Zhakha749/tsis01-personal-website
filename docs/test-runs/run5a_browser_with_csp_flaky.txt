@@ -1,0 +1,20 @@
+Browser checks against http://127.0.0.1:8804 (Chrome: /usr/bin/google-chrome)
+PASS  E01 language switch keeps page, Kazakh nav, stores localStorage 'lang' (AC-02)
+PASS  E02 root redirects to saved language, then navigator language, else kk (AC-03)
+PASS  E03 375 px: menu button opens nav with 7 links, Escape closes (AC-04, NFR-02)
+PASS  E04 no horizontal overflow at 320/375/768/1366/1920 px on all pages (AC-04, NFR-01)
+PASS  E05 contact form: localized errors, aria-invalid, focus first invalid (AC-06)
+PASS  E06 contact form: valid input -> mailto: with encoded subject/body, no POST (AC-07)
+PASS  E07 first Tab focuses the skip link, Enter moves focus to <main> (AC-08)
+PASS  E08 every Tab stop has a visible focus indicator (AC-08)
+PASS  E09 theme toggle switches data-theme and persists (FR-11)
+PASS  E10 404 page renders Home links for all languages (AC-10)
+PASS  E11 no console errors / failed or external requests on any page (NFR-06)
+PASS  E12 readable with JavaScript disabled: nav + language links visible (NFR-08)
+PASS  E13 Home: name, KBTU and programme visible in the first screen (AC-01)
+PASS  E14 text contrast >= 4.5:1 (3:1 large) in light and dark theme (NFR-03)
+FAIL  E15 without JS the contact form does not send empty required fields (FR-07, NFR-08)  (1 problem(s))
+        - exception: TimeoutError: Page.click: Timeout 30000ms exceeded.
+PASS  E16 no site.contact_email: no form rendered, contact links remain (regression)
+
+Summary: 15 passed, 1 failed, 16 total

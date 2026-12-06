@@ -20,7 +20,8 @@ Release build (fails if any `TODO(owner)` remains or `SITE_URL` is missing; outp
 
 ```bash
 SITE_URL=https://<your-subdomain> python3 build.py --release
-python3 tests/serve_with_headers.py 8804      # preview WITH the CSP/security headers from .htaccess
+python3 tests/serve_with_headers.py 8804 &    # preview WITH the CSP/security headers from .htaccess
+sleep 2                                       # let the server start (avoids the DEF-10 flake)
 python3 tests/e2e_browser.py --base http://127.0.0.1:8804
 ```
 
