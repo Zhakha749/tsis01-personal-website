@@ -30,7 +30,7 @@ Raw outputs are in `docs/test-runs/`.
 | AC-12 | Localized title and description, UTF-8, hreflang | FR-10, NFR-09 | T04, T05, T08, D02 | ✅ Pass locally; D02 is pending deployment |
 
 Other requirements covered by tests:
-* FR-02, FR-03 and FR-04 need content from the owner. The T16 release gate blocks release until it is supplied.
+* FR-02, FR-03 and FR-04: owner content supplied on 6 December 2026 (high school, 13 completed subjects, hobbies, achievements). T16 and the `--release` gate now pass.
 * FR-11: E09.
 * NFR-02: E03, M01.
 * NFR-06: T17, T18, E11.
@@ -56,7 +56,7 @@ Other requirements covered by tests:
 | E16 | Error handling | No recipient configured: form hidden, links remain (regression for DEF-07) | Playwright | ✅ |
 | T01–T13 | Structure, links, accessibility, CSP markup | Files, doctype, lang, meta, `h1`, skip link, hreflang, internal links, rel, alt, no inline code, no TODO text | Static | ✅ |
 | T14 | Privacy | Scan for phone numbers, ID pattern and address words | Static | ✅ |
-| T15 / T16 | i18n / release | Key parity ✅; placeholder gate ❌ until the owner fills the content | Static | ⚠ T16 open (DEF-01) |
+| T15 / T16 | i18n / release | Key parity; no `TODO(owner)` left (release gate) | Static | ✅ (T16 passes since 6 Dec) |
 | T17 / T18 | Performance | Heaviest page about 30 KB (limit 150 KB); no external requests | Static | ✅ |
 | T21 | Security configuration | `.htaccess`: HTTPS redirect, 404, security headers | Static | ✅ |
 | T22 | Maintainability | Dark palette blocks are identical | Static (mutation-tested) | ✅ |
@@ -74,7 +74,7 @@ Other requirements covered by tests:
 
 | ID | Found by | Defect | Fix | Status |
 |---|---|---|---|---|
-| DEF-01 | T16 (QA agent), review R-01 | Owner facts missing (high school, completed subjects, hobbies, one achievement) | The build skips them; the `--release` gate blocks release | **Open: owner content** |
+| DEF-01 | T16 (QA agent), review R-01 | Owner facts missing (high school, completed subjects, hobbies, one achievement) | Owner supplied the facts on 6 Dec; written in all 4 languages; `--release` gate passes | Fixed |
 | DEF-02 | QA agent | The build did not stop on unfinished content | `build.py --release` | Fixed |
 | DEF-03 | My visual check of v0.1 | `h1` touched the header: `.container` padding overrode `main` padding (CSS specificity) | `main.container { padding-top }` | Fixed in v0.2 |
 | DEF-04 | My visual check of v0.1 | Header wrapped into uneven rows on mobile and desktop | Two-row header layout; `display: contents` on mobile | Fixed in v0.2 |

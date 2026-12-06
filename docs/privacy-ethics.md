@@ -23,8 +23,10 @@ No third-party photographs, icons, certificates or other external media are used
 |---|---|---|
 | Full name (Latin and Cyrillic forms) | **Public** | Needed to identify the author |
 | University, school, major, year of study, start year 2024, expected graduation 2028 | **Public** | Required content of the brief |
-| Previous high school (name, city, years) | **Public** (owner to confirm wording) | Required content of the brief |
-| Courses and their descriptions | **Public** | Required content ("completed subjects") |
+| Previous high school (No. 57 named after Ivan Panfilov, Karamurt, Sairam district, Turkistan region; graduated 2024 with «Altyn Belgi») | **Public** | Required content of the brief; confirmed by the owner |
+| Courses and their descriptions (13 completed subject groups, 2024–2026, taken from the owner's transcript) | **Public** | Required content ("completed subjects"). Only course names and semesters are published |
+| Course codes, credits, GPA per semester (shown on the transcript the owner provided) | **Omitted** | Grades are forbidden by the brief; codes and credits add nothing for visitors |
+| Hobbies (startup ideas, fitness) and achievements («Altyn Belgi»; BilimBase defended at ATU; KBTU Startup Alley) | **Public** | Stated by the owner; worded without exaggeration |
 | Projects, own role, technologies | **Public** | Evidence of skills |
 | University e-mail | **Public** | Professional contact method. It is an institutional address, not a private one |
 | GitHub username | **Public** | Professional link |
@@ -35,7 +37,7 @@ No third-party photographs, icons, certificates or other external media are used
 | Shortlist of exchange universities | **Private** | Undecided plan. The site only says "a partner university abroad" |
 | Business details of early-stage ventures (suppliers, pricing, legal entity) | **Omitted** | Commercially confidential |
 | Kazpatent application details (numbers, documents) | **Omitted** | Only the fact that an application is being prepared is shown |
-| Personal photographs | **Omitted** | Privacy decision. No authenticated area exists to protect them |
+| Personal photographs (the owner provided graduation, gym and event photos) | **Omitted** | Decision D-05 kept: the event photos show teammates, university officials and the KBTU rector, whose consent was not obtained; solo photos are not needed to meet any requirement. The events are described in text only |
 | Names of teammates and team members | **Omitted** | Permission not requested. Work is credited to "the team" |
 | Repository of the team cinema project (owned by a teammate) | **Omitted** (link) | It is not the owner's account, and permission to link was not obtained |
 

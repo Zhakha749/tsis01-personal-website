@@ -5,7 +5,7 @@ The priority method is MoSCoW. Estimates use story points (SP): 1 means about 1 
 | Rank | Backlog item | Stories / requirements | Priority | SP | Iteration | Status |
 |---|---|---|---|---|---|---|
 | 1 | Requirements baseline, scope, risks, privacy classification | all | Must | 3 | 1 | Done |
-| 2 | Content inventory and English content | FR-01–FR-07 | Must | 3 | 1 | Done (owner TODOs open) |
+| 2 | Content inventory and English content | FR-01–FR-07 | Must | 3 | 1 | Done (owner facts added 6 Dec) |
 | 3 | Sitemap, wireframes, UML, architecture, design decisions | NFR-07 | Must | 3 | 1 | Done |
 | 4 | Static site generator, layout, navigation, section renderers | US-01, US-03, FR-09 | Must | 5 | 2 | Done |
 | 5 | Kazakh, Russian and Uzbek content and language switcher | US-02, FR-08, FR-10 | Must | 5 | 2 | Done |

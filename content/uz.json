@@ -142,9 +142,13 @@
               ]
             },
             {
-              "title": "TODO(owner): High school name",
-              "meta": "TODO(owner): years · city",
-              "text": "TODO(owner): one or two sentences about the school and what you focused on there."
+              "title": "Ivan Panfilov nomidagi 57-son umumiy o‘rta ta’lim maktabi",
+              "meta": "2024-yilda bitirganman · Turkiston viloyati, Sayram tumani, Qoramurt qishlog‘i",
+              "text": "Umumiy o‘rta ta’limni a’lo o‘qish uchun beriladigan «Altyn belgi» (Oltin belgi) nishoni bilan tamomladim.",
+              "tags": [
+                "«Altyn belgi»",
+                "2024"
+              ]
             }
           ]
         },
@@ -197,25 +201,108 @@
         },
         {
           "type": "cards",
-          "heading": "Yakunlangan fanlar",
+          "heading": "Yakunlangan fanlar (2024–2026)",
           "items": [
             {
-              "title": "TODO(owner): Completed subject 1",
-              "text": "TODO(owner): what the course covered and what you learned.",
+              "title": "Dasturlash asoslari I va II",
+              "meta": "2024-yil kuzi – 2025-yil bahori",
+              "text": "Dasturlash asoslari: o‘zgaruvchilar, boshqaruv tuzilmalari, funksiyalar, massivlar va masala yechish, so‘ng murakkabroq tuzilmalarga ega kattaroq dasturlar.",
               "tags": [
                 "Yakunlangan"
               ]
             },
             {
-              "title": "TODO(owner): Completed subject 2",
-              "text": "TODO(owner): what the course covered and what you learned.",
+              "title": "Axborot-kommunikatsiya texnologiyalari",
+              "meta": "2024-yil kuzi",
+              "text": "Kompyuter tizimlari, tarmoqlar, internet xizmatlari hamda o‘qish va ishda qo‘llaniladigan raqamli vositalar asoslari.",
               "tags": [
                 "Yakunlangan"
               ]
             },
             {
-              "title": "TODO(owner): Completed subject 3",
-              "text": "TODO(owner): what the course covered and what you learned.",
+              "title": "Matematik analiz 1–2 va muhandislar uchun chiziqli algebra",
+              "meta": "2024-yil kuzi – 2025-yil bahori",
+              "text": "Limitlar, hosilalar, integrallar va qatorlar, shuningdek matritsalar, vektorlar va chiziqli tenglamalar sistemalari.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Diskret tuzilmalar",
+              "meta": "2025-yil bahori",
+              "text": "Mantiq, to‘plamlar, munosabatlar, kombinatorika va graflar — algoritmlar va ma’lumotlar bazalarining matematik asosi.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Algoritmlar va ma’lumotlar tuzilmalari",
+              "meta": "2025-yil kuzi",
+              "text": "Ro‘yxatlar, steklar, navbatlar, daraxtlar, xesh-jadvallar va graflar; saralash va qidirish; vaqt murakkabligini tahlil qilish.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Ma’lumotlar bazalari",
+              "meta": "2025-yil kuzi",
+              "text": "Relyatsion modellashtirish, ER-diagrammalar, normallashtirish va SQL — loyihalar uchun ma’lumotlar bazasini loyihalashda tayanadigan asosim.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Kompyuter arxitekturasi",
+              "meta": "2025-yil kuzi",
+              "text": "Kompyuter ichida qanday ishlaydi: ma’lumotlarni ifodalash, protsessor, xotira ierarxiyasi va buyruqlarni bajarish.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Statistika",
+              "meta": "2025-yil kuzi",
+              "text": "Tavsifiy statistika, ehtimollik taqsimotlari, baholash va ma’lumotlarni tahlil qilish uchun gipotezalarni tekshirish.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Obyektga yo‘naltirilgan dasturlash va loyihalash",
+              "meta": "2026-yil bahori",
+              "text": "Sinflar, vorislik, polimorfizm va qo‘llab-quvvatlash oson bo‘lgan dasturiy ta’minotni loyihalash tamoyillari.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Veb-dasturlash",
+              "meta": "2026-yil bahori",
+              "text": "Veb-saytlar va veb-ilovalar yaratish: sahifa tuzilishi, bezash, interaktivlik va mijoz–server asoslari.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "AT infratuzilmasi va kompyuter tarmoqlari",
+              "meta": "2026-yil bahori",
+              "text": "Tarmoq modellari, TCP/IP, manzillash va marshrutlash hamda AT xizmatlarini ta’minlaydigan infratuzilma.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Mashinali o‘qitishga kirish",
+              "meta": "2026-yil bahori",
+              "text": "O‘qituvchili va o‘qituvchisiz o‘qitish, haqiqiy ma’lumotlarda modellarni o‘qitish va baholash.",
+              "tags": [
+                "Yakunlangan"
+              ]
+            },
+            {
+              "title": "Tillar va gumanitar fanlar",
+              "meta": "2024 – 2026",
+              "text": "Ingliz, rus va ishbilarmonlik qozoq tili (B2), Qozog‘iston tarixi hamda siyosatshunoslik, sotsiologiya, madaniyatshunoslik va psixologiyani o‘z ichiga olgan ijtimoiy-siyosiy bilimlar moduli.",
               "tags": [
                 "Yakunlangan"
               ]
@@ -257,15 +344,34 @@
           "heading": "Yutuqlar",
           "items": [
             {
+              "title": "«Altyn belgi» nishoni",
+              "text": "Maktabni a’lo o‘qish uchun beriladigan «Altyn belgi» (Oltin belgi) nishoni bilan bitirdim.",
+              "tags": [
+                "2024"
+              ]
+            },
+            {
+              "title": "BilimBase’ni Olmaota texnologik universitetida himoya qilish",
+              "text": "Jamoamiz bilan BilimBase loyihasini Olmaota texnologik universiteti (ATU) rahbariyati oldida taqdim etdik, muvaffaqiyatli himoya qildik va ularning ijobiy bahosini oldik.",
+              "tags": [
+                "BilimBase",
+                "2026"
+              ]
+            },
+            {
+              "title": "KBTUdagi startaplar xiyobonida BilimBase",
+              "text": "KBTUda o‘tkazilgan startaplar xiyobonida BilimBase loyihasini taqdim etdik va KBTU rektori bilan esdalik uchun suratga tushdik.",
+              "tags": [
+                "BilimBase",
+                "2026"
+              ]
+            },
+            {
               "title": "BilimBase uchun mualliflik huquqini ro‘yxatdan o‘tkazish arizasi",
               "text": "BilimBase’ni kompyuter dasturi sifatida Qazpatentda (Qozog‘iston Milliy intellektual mulk instituti) ro‘yxatdan o‘tkazish uchun ariza tayyorlayapman. Holati: jarayonda.",
               "tags": [
                 "2026"
               ]
-            },
-            {
-              "title": "TODO(owner): Achievement",
-              "text": "TODO(owner): olympiad, certificate, competition or award — only if true and you are comfortable publishing it."
             }
           ]
         },
@@ -274,12 +380,12 @@
           "heading": "Qiziqishlar",
           "items": [
             {
-              "title": "TODO(owner): Hobby 1",
-              "text": "TODO(owner): one sentence."
+              "title": "Startap g‘oyalari",
+              "text": "Bo‘sh vaqtimda zamonaviy startap g‘oyalarini o‘ylab topaman va ular haqiqiy mahsulot sifatida qanday ishlashi mumkinligini puxta o‘ylayman."
             },
             {
-              "title": "TODO(owner): Hobby 2",
-              "text": "TODO(owner): one sentence."
+              "title": "Fitnes",
+              "text": "Sport zaliga borib mashq qilaman va o‘zimni yaxshi jismoniy holatda saqlayman."
             }
           ]
         }

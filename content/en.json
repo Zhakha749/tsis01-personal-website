@@ -142,9 +142,13 @@
               ]
             },
             {
-              "title": "TODO(owner): High school name",
-              "meta": "TODO(owner): years · city",
-              "text": "TODO(owner): one or two sentences about the school and what you focused on there."
+              "title": "Secondary School No. 57 named after Ivan Panfilov",
+              "meta": "Graduated in 2024 · Karamurt village, Sairam district, Turkistan region",
+              "text": "General secondary education, completed with the «Altyn Belgi» award for excellent results.",
+              "tags": [
+                "«Altyn Belgi»",
+                "2024"
+              ]
             }
           ]
         },
@@ -197,25 +201,108 @@
         },
         {
           "type": "cards",
-          "heading": "Completed subjects",
+          "heading": "Completed subjects (2024–2026)",
           "items": [
             {
-              "title": "TODO(owner): Completed subject 1",
-              "text": "TODO(owner): what the course covered and what you learned.",
+              "title": "Programming Principles I and II",
+              "meta": "Fall 2024 – Spring 2025",
+              "text": "Programming fundamentals: variables, control flow, functions, arrays and problem solving, then larger programs with more advanced structures.",
               "tags": [
                 "Completed"
               ]
             },
             {
-              "title": "TODO(owner): Completed subject 2",
-              "text": "TODO(owner): what the course covered and what you learned.",
+              "title": "Information and Communication Technologies",
+              "meta": "Fall 2024",
+              "text": "Basics of computer systems, networks, internet services and the digital tools used in study and work.",
               "tags": [
                 "Completed"
               ]
             },
             {
-              "title": "TODO(owner): Completed subject 3",
-              "text": "TODO(owner): what the course covered and what you learned.",
+              "title": "Calculus 1–2 and Linear Algebra for Engineers",
+              "meta": "Fall 2024 – Spring 2025",
+              "text": "Limits, derivatives, integrals and series, together with matrices, vectors and systems of linear equations.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Discrete Structures",
+              "meta": "Spring 2025",
+              "text": "Logic, sets, relations, combinatorics and graphs — the mathematical basis of algorithms and databases.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Algorithms and Data Structures",
+              "meta": "Fall 2025",
+              "text": "Lists, stacks, queues, trees, hash tables and graphs; sorting and searching; analysing time complexity.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Databases",
+              "meta": "Fall 2025",
+              "text": "Relational modelling, ER diagrams, normalisation and SQL — the base I use when I design databases for projects.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Computer Architecture",
+              "meta": "Fall 2025",
+              "text": "How a computer works inside: data representation, the processor, the memory hierarchy and instruction execution.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Statistics",
+              "meta": "Fall 2025",
+              "text": "Descriptive statistics, probability distributions, estimation and hypothesis testing for analysing data.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Object-Oriented Programming and Design",
+              "meta": "Spring 2026",
+              "text": "Classes, inheritance, polymorphism and design principles for building maintainable software.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Web Development",
+              "meta": "Spring 2026",
+              "text": "Building websites and web applications: page structure, styling, interactivity and client–server basics.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "IT Infrastructure and Computer Networks",
+              "meta": "Spring 2026",
+              "text": "Network models, TCP/IP, addressing and routing, and the infrastructure that runs IT services.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Introduction to Machine Learning",
+              "meta": "Spring 2026",
+              "text": "Supervised and unsupervised learning, and training and evaluating models on real data.",
+              "tags": [
+                "Completed"
+              ]
+            },
+            {
+              "title": "Languages and humanities",
+              "meta": "2024 – 2026",
+              "text": "English, Russian and Business Kazakh (B2), History of Kazakhstan, and a socio-political module covering political science, sociology, cultural studies and psychology.",
               "tags": [
                 "Completed"
               ]
@@ -257,15 +344,34 @@
           "heading": "Achievements",
           "items": [
             {
+              "title": "«Altyn Belgi» award",
+              "text": "Graduated from secondary school with the «Altyn Belgi» award, given to graduates for excellent results.",
+              "tags": [
+                "2024"
+              ]
+            },
+            {
+              "title": "BilimBase defended at Almaty Technological University",
+              "text": "Our team presented BilimBase to the leadership of Almaty Technological University (ATU), successfully defended the project and received a positive evaluation.",
+              "tags": [
+                "BilimBase",
+                "2026"
+              ]
+            },
+            {
+              "title": "BilimBase at the KBTU Startup Alley",
+              "text": "We presented BilimBase at the startup alley held at KBTU and took a commemorative photo with the KBTU rector.",
+              "tags": [
+                "BilimBase",
+                "2026"
+              ]
+            },
+            {
               "title": "Copyright application for BilimBase",
               "text": "Preparing an application to register BilimBase as a computer program with Kazpatent (National Institute of Intellectual Property of Kazakhstan). Status: in progress.",
               "tags": [
                 "2026"
               ]
-            },
-            {
-              "title": "TODO(owner): Achievement",
-              "text": "TODO(owner): olympiad, certificate, competition or award — only if true and you are comfortable publishing it."
             }
           ]
         },
@@ -274,12 +380,12 @@
           "heading": "Hobbies",
           "items": [
             {
-              "title": "TODO(owner): Hobby 1",
-              "text": "TODO(owner): one sentence."
+              "title": "Startup ideas",
+              "text": "In my free time I come up with modern startup ideas and think through how they could work as real products."
             },
             {
-              "title": "TODO(owner): Hobby 2",
-              "text": "TODO(owner): one sentence."
+              "title": "Fitness",
+              "text": "I go to the gym to train and keep myself in good physical shape."
             }
           ]
         }
