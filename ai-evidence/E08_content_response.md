@@ -1,6 +1,7 @@
 Response (Kazakh, verbatim):
 
 Барлығын 4 тілде (қазақша, орысша, ағылшынша, өзбекше) сайтқа енгіздім:
+
 - Мектеп: Иван Панфилов атындағы №57 жалпы орта мектеп, 2024 жылы «Алтын белгімен» бітірдіңіз (Қарамұрт ауылы, Сайрам ауданы, Түркістан облысы).
 - Оқу бетінде 2024–2026 жылдардағы 13 аяқталған пән тобы бар, әрқайсысына қысқа сипаттама жазылды. Бағалар, GPA, пән кодтары мен кредиттер жарияланбады, себебі тапсырма бағаларды жариялауға тыйым салады.
 - Хоббилер: стартап идеялары және фитнес.
@@ -12,6 +13,7 @@ Response (Kazakh, verbatim):
 English translation:
 
 I have added everything to the site in 4 languages (Kazakh, Russian, English, Uzbek):
+
 - School: secondary school No. 57 named after Ivan Panfilov, graduated in 2024 with the «Altyn Belgi» (Karamurt village, Sairam district, Turkistan region).
 - The Learning page now has 13 completed subject groups from 2024–2026, each with a short description. Grades, GPA, course codes and credits were not published, because the brief forbids publishing grades.
 - Hobbies: startup ideas and fitness.
