@@ -14,7 +14,7 @@ Raw outputs are in `docs/test-runs/`.
 
 ## 1. Traceability: acceptance criteria → tests → result
 
-| AC | Criterion (short) | Requirement | Tests | Result (run 3, local) |
+| AC | Criterion (short) | Requirement | Tests | Result (run 4, local) |
 |---|---|---|---|---|
 | AC-01 | Name, KBTU and programme in the first screen; one `h1` | FR-01 | E13, T06 | ✅ Pass |
 | AC-02 | Language switch keeps the page; `lang="kk"`; Kazakh navigation | FR-08, FR-10 | E01, T03, T19 | ✅ Pass |
