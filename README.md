@@ -3,7 +3,7 @@
 This is a multilingual personal website (Kazakh · Russian · English · Uzbek). It is the individual project for **Software Engineering, TSIS #01** at KBTU.
 It was built with a documented vibe-coding workflow. An AI assistant generated the first version, and the author then reviewed, tested and corrected it.
 
-* **Live site:** see `04_Demo.txt` (InfinityFree, HTTPS)
+* **Live site:** https://zhakhongir.site.je (InfinityFree, HTTPS)
 * **AI platform used:** Claude (Anthropic), model Claude Opus 5.5, in claude.ai with agentic sub-agents
 * **Requirements and design:** [`docs/requirements.md`](docs/requirements.md), [`docs/design.md`](docs/design.md)
 

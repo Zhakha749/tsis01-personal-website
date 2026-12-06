@@ -14,7 +14,7 @@ The priority method is MoSCoW. Estimates use story points (SP): 1 means about 1 
 | 8 | Automated static and browser tests, traceability table | AC-01–AC-12 | Must | 3 | 2 | Done |
 | 9 | Agentic code review and corrections | NFR-03/05/07 | Must | 2 | 2 | Done |
 | 10 | `.htaccess`: HTTPS, CSP, security headers, 404 | US-08, US-09, NFR-05 | Must | 1 | 2 | Done |
-| 11 | Deployment to InfinityFree, deployed-site tests, launch evidence | US-09, AC-11 | Must | 2 | 3 | Owner action |
+| 11 | Deployment to InfinityFree, deployed-site tests, launch evidence | US-09, AC-11 | Must | 2 | 3 | Done (6 Dec, https://zhakhongir.site.je) |
 | 12 | Manual user test with another person | NFR-02 | Must | 1 | 3 | Owner action |
 | 13 | Light/dark theme | FR-11 | Should | 1 | 2 | Done |
 | 14 | Uzbek as the native-language option | brief: native language | Could | 2 | 2 | Done |

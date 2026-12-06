@@ -25,9 +25,9 @@ Raw outputs are in `docs/test-runs/`.
 | AC-07 | Valid input opens the mail app; nothing is stored | FR-07, NFR-05 | E06, E15, E16 | ✅ Pass |
 | AC-08 | Skip link first, visible focus, alt text | NFR-03 | E07, E08, T07, T11, E14 | ✅ Pass |
 | AC-09 | No phone number, ID or address published | NFR-04 | T14 | ✅ Pass |
-| AC-10 | Custom 404 page with links in all languages | FR-12 | E10, T20, D03 | ✅ Pass locally; D03 is pending deployment |
-| AC-11 | `http://` redirects to `https://`; certificate valid | NFR-05 | T21 (configuration), D01 | ⏳ Configuration passes; live check pending deployment |
-| AC-12 | Localized title and description, UTF-8, hreflang | FR-10, NFR-09 | T04, T05, T08, D02 | ✅ Pass locally; D02 is pending deployment |
+| AC-10 | Custom 404 page with links in all languages | FR-12 | E10, T20, D03 | ✅ Pass (local and live) |
+| AC-11 | `http://` redirects to `https://`; certificate valid | NFR-05 | T21 (configuration), D01 | ✅ Pass (live, 6 Dec) |
+| AC-12 | Localized title and description, UTF-8, hreflang | FR-10, NFR-09 | T04, T05, T08, D02 | ✅ Pass (local and live) |
 
 Other requirements covered by tests:
 * FR-02, FR-03 and FR-04: owner content supplied on 6 December 2026 (high school, 13 completed subjects, hobbies, achievements). T16 and the `--release` gate now pass.
@@ -64,10 +64,10 @@ Other requirements covered by tests:
 | M01 | **Manual user test** | Another person completes 4 tasks on a phone (see §4) | Observation | ⏳ Owner to run |
 | M02 | Browser compatibility | Firefox and Edge/Safari on a phone: navigation, switcher, form | Manual | ⏳ Owner to run |
 | M03 | Translation review | Owner reads all Kazakh, Russian and Uzbek pages | Manual | ⏳ Owner (AI review E07 done) |
-| D01 | Deployed site | `http://` → `https://` with a valid padlock | Browser on the live URL | ⏳ After deployment |
-| D02 | Deployed site | Every language and page via the navigation; Kazakh letters ә ғ қ ң ө ұ ү һ і render | Live URL | ⏳ After deployment |
-| D03 | Deployed site | `/does-not-exist` shows the custom 404 | Live URL | ⏳ After deployment |
-| D04 | Deployed site | Response headers (CSP, nosniff, HSTS) present in DevTools | Live URL | ⏳ After deployment |
+| D01 | Deployed site | `http://zhakhongir.site.je/` → `https://zhakhongir.site.je/` with a valid certificate (no browser warning), then root → saved/browser language | Chrome on the live URL, 6 Dec 2026 | ✅ |
+| D02 | Deployed site | kk/activities, en/learning, uz/contact, ru/index checked: correct `lang` and title, 7 nav links, language links to the same page, photos load (720 px), Kazakh letters render | Chrome + DOM check on the live URL | ✅ |
+| D03 | Deployed site | `/does-not-exist` shows the custom 404 page with all 4 languages | Live URL | ✅ |
+| D04 | Deployed site | CSP enforced: a test `fetch()` raised a `securitypolicyviolation` event (directive `connect-src`, disposition `enforce`) whose policy text is exactly the `.htaccess` CSP, so `mod_headers` is active. The other headers are set in the same block | Live URL, page context | ✅ (CSP proven; other headers not readable from page context) |
 
 **Test effectiveness check:** the QA agent planted defects in a copy of `dist/` (overflow, TODO text, a fake phone number and ID, a missing alt, a weak `rel`, broken JS). The matching tests failed as expected (E03_response). T22 was mutation-tested by changing one dark colour, and it failed as expected.
 
